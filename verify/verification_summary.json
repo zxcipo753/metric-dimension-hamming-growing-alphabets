@@ -1,0 +1,584 @@
+{
+  "finite_cases": {
+    "10,10,10,10": {
+      "class_sizes_by_peg": [
+        [
+          3,
+          3,
+          3,
+          2,
+          2,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          3,
+          3,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1,
+          1
+        ]
+      ],
+      "distinct_responses": 10000,
+      "rows": 17,
+      "rows_by_singleton_count": [
+        0,
+        17,
+        0,
+        0,
+        0
+      ]
+    },
+    "2,2,2,2": {
+      "class_sizes_by_peg": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "distinct_responses": 16,
+      "exclusion_counts": [
+        2,
+        2,
+        1
+      ],
+      "rows": 4,
+      "rows_by_singleton_count": [
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    },
+    "2,2,2,3": {
+      "distinct_responses": 24,
+      "exclusion_counts": [
+        1,
+        0,
+        0
+      ],
+      "rows": 3
+    },
+    "3,3,4,4": {
+      "distinct_responses": 144,
+      "exclusion_counts": [
+        23,
+        467,
+        4571
+      ],
+      "rows": 6
+    },
+    "3,3,4,5": {
+      "distinct_responses": 180,
+      "exclusion_counts": [
+        23,
+        467,
+        1248
+      ],
+      "rows": 6
+    },
+    "3,4,4,4": {
+      "distinct_responses": 192,
+      "exclusion_counts": [
+        26,
+        90,
+        264
+      ],
+      "rows": 6
+    },
+    "3,4,4,5": {
+      "distinct_responses": 240,
+      "exclusion_counts": [
+        26,
+        90,
+        5
+      ],
+      "rows": 6
+    },
+    "4,4,4,4": {
+      "distinct_responses": 256,
+      "exclusion_counts": [
+        48,
+        1172,
+        20284
+      ],
+      "rows": 7
+    },
+    "5,5,5,5": {
+      "class_sizes_by_peg": [
+        [
+          3,
+          2,
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          3,
+          1,
+          1,
+          0
+        ],
+        [
+          4,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          1,
+          1
+        ]
+      ],
+      "distinct_responses": 625,
+      "exclusion_counts": [
+        61,
+        211,
+        7447
+      ],
+      "rows": 8,
+      "rows_by_singleton_count": [
+        0,
+        7,
+        1,
+        0,
+        0
+      ]
+    },
+    "6,6,6,6": {
+      "class_sizes_by_peg": [
+        [
+          3,
+          3,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          3,
+          3,
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          2,
+          1,
+          1,
+          0
+        ]
+      ],
+      "distinct_responses": 1296,
+      "rows": 10,
+      "rows_by_singleton_count": [
+        2,
+        8,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "five_factor_lower": {
+    "assignments": 59049,
+    "exceptional_orbits": 31,
+    "lower_bound": "126/71",
+    "minimum_total_type_price": "23/8",
+    "orbits": 513,
+    "ordinary_orbits": 482
+  },
+  "five_factor_upper": {
+    "affine_lines": 12,
+    "affine_points": 9,
+    "closure_states": 29,
+    "occupied_pairs": 9,
+    "row_ball_sizes": [
+      4759,
+      4759,
+      4759,
+      4759,
+      4759,
+      4759
+    ],
+    "row_multipliers": [
+      17,
+      17,
+      16,
+      13,
+      13
+    ],
+    "scaled_orders": [
+      250,
+      250,
+      250,
+      250,
+      250
+    ],
+    "tetrahedron_transfers": 6,
+    "transfers": 18,
+    "two_matching_cycle_states": 11,
+    "upper_bound": "228/125"
+  },
+  "four_factor_blocks": {
+    "alternative_boards": [
+      [
+        38416,
+        40
+      ],
+      [
+        28561,
+        40
+      ]
+    ],
+    "disjoint_mask_pairs": 40,
+    "explicit_obstructions": 3,
+    "guard_response_counts": [
+      50625,
+      44352,
+      18,
+      160000,
+      576,
+      360,
+      180
+    ],
+    "tile_responses": 130321,
+    "two_copy_responses": 2085136,
+    "unions_of_blocks": {
+      "0U+1V": [
+        37125,
+        40
+      ],
+      "1U+1V": [
+        73695,
+        40
+      ],
+      "2U+0V": [
+        512,
+        40
+      ],
+      "3U+1V": [
+        213003,
+        40
+      ]
+    }
+  },
+  "four_factor_cones": {
+    "block_signatures": {
+      "C1": 2,
+      "C2": 2,
+      "C3": 2,
+      "H0": 2,
+      "H1": 2,
+      "H2": 2,
+      "K": 2,
+      "U": 6,
+      "V": 32
+    },
+    "chamber_ray_counts": [
+      11,
+      9,
+      4,
+      4
+    ],
+    "closure_sizes": [
+      13,
+      39
+    ],
+    "ordered_polar_vertices": [
+      [
+        "0 2/13 6/13 18/13",
+        "4/13 6/13 6/13 6/13",
+        "1/2 1/2 1/2 0",
+        "2/3 2/3 0 0",
+        "1 0 0 0"
+      ],
+      [
+        "6/19 6/13 116/247 108/247",
+        "6/19 116/247 108/247 6/13",
+        "6/13 6/13 8/13 0",
+        "6/13 8/13 0 6/13",
+        "2/3 2/3 0 0",
+        "1 0 0 0"
+      ]
+    ],
+    "ray_witnesses": {
+      "1,0,0,0": {
+        "T": [
+          "1/4",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "1,1,0,0": {
+        "T": [
+          "1/6",
+          "1/9",
+          "0",
+          "0"
+        ]
+      },
+      "1,1,1,0": {
+        "T": [
+          "1/8",
+          "1/12",
+          "1/12",
+          "0"
+        ]
+      },
+      "1,1,1,1": {
+        "C": [
+          "2/19",
+          "1/19",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "12,12,12,7": {
+        "T": [
+          "3/2",
+          "1",
+          "1",
+          "0"
+        ]
+      },
+      "18,18,11,11": {
+        "T": [
+          "3",
+          "1",
+          "0",
+          "1"
+        ]
+      },
+      "2,1,0,0": {
+        "T": [
+          "1/2",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "2,1,1,0": {
+        "T": [
+          "1/2",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "2,1,1,1": {
+        "C": [
+          "1/2",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "T": [
+          "1/2",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      "2,2,1,1": {
+        "T": [
+          "1/3",
+          "2/9",
+          "0",
+          "0"
+        ]
+      },
+      "3,3,2,0": {
+        "T": [
+          "1/2",
+          "1/3",
+          "0",
+          "0"
+        ]
+      },
+      "3,3,2,2": {
+        "C": [
+          "6/13",
+          "0",
+          "4/13",
+          "0",
+          "1/13"
+        ],
+        "T": [
+          "6/13",
+          "0",
+          "1/13",
+          "4/13"
+        ]
+      },
+      "3,3,3,2": {
+        "C": [
+          "9/26",
+          "0",
+          "4/13",
+          "3/13",
+          "0"
+        ],
+        "T": [
+          "9/26",
+          "0",
+          "4/13",
+          "3/13"
+        ]
+      },
+      "9,9,6,5": {
+        "C": [
+          "3/2",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        "T": [
+          "3/2",
+          "1",
+          "0",
+          "0"
+        ]
+      }
+    },
+    "sample_values": {
+      "3,5,5,5": "98/13",
+      "49,49,80,80": "1388/13",
+      "59,100,100,100": "1954/13",
+      "9,10,10,10": "4052/247"
+    }
+  },
+  "four_factor_facets": {
+    "cyclic": {
+      "allowed_pairs": 620,
+      "center_profiles": 1053,
+      "forbidden_pairs": 1525,
+      "link_signatures": 65,
+      "minimum_slacks": [
+        0,
+        0,
+        0
+      ],
+      "single_centers": 702,
+      "typed_profiles": 123
+    },
+    "cyclic_diagonal_spoke_lists": 36,
+    "tournaments_by_sorted_wins": {
+      "0,1,2,3": 24,
+      "0,2,2,2": 8,
+      "1,1,1,3": 8,
+      "1,1,2,2": 24
+    },
+    "transitive": {
+      "allowed_pairs": 620,
+      "center_profiles": 1053,
+      "forbidden_pairs": 1525,
+      "link_signatures": 65,
+      "minimum_slacks": [
+        0,
+        0,
+        0
+      ],
+      "single_centers": 702,
+      "typed_profiles": 123
+    }
+  },
+  "high_dim_bounds": {
+    "balanced_deletion_words": [
+      3,
+      64
+    ],
+    "cubic_puncturings": [
+      [
+        3375,
+        13
+      ],
+      [
+        3375,
+        13
+      ],
+      [
+        27000,
+        13
+      ]
+    ],
+    "euler_groups": 1285,
+    "gap_at_dimension_2048_below": "1e-30",
+    "maximum_sample_multiplicity": 8,
+    "reduced_word_counts": [
+      190,
+      1457
+    ],
+    "regular_cover_balls": [
+      161,
+      1706,
+      23437
+    ],
+    "telescoping_trails": 276
+  }
+}

@@ -1,0 +1,924 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.98in,right=0.98in,top=0.90in,bottom=0.93in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,tikz,needspace,float}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{32,46,59}
+\definecolor{lake}{RGB}{15,93,108}
+\definecolor{rust}{RGB}{150,70,37}
+\definecolor{rulegray}{RGB}{167,174,177}
+\hypersetup{colorlinks=true,linkcolor=lake,citecolor=lake,urlcolor=lake,
+  pdftitle={The metric dimension of Hamming graphs with growing alphabets},
+  pdfauthor={Qian Peng and Peiwei Wu},
+  pdfkeywords={metric dimension, Cartesian product, Hamming graph, resolving set, static black-peg Mastermind}}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\cy}{\mathrm{cy}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \begin{center}
+    \let\footnote\thanks
+    {\LARGE\@title\par}\vskip0.85em
+    {\large\begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip0.55em
+    {\normalsize\@date\par}
+  \end{center}\vskip0.6em}
+\makeatother
+\title{\bfseries The metric dimension of Hamming graphs\\with growing alphabets}
+\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}.}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the metric dimension of a Cartesian product of four complete graphs up to an absolute additive error, uniformly over all four orders. The leading function is piecewise linear and nonconvex. On the diagonal the limiting coefficient is \(32/19\). The upper bound comes from a repeatable board with 32 rows and 19 colors. The change of slope for unequal orders comes from two different tournaments governing paths of length two between singleton color classes. For \(d\) equal factors, the limiting ratio \(c_d\) of metric dimension to alphabet size exists, and \(2-c_d=\exp[-\Theta(d\log d)]\) as \(d\) tends to infinity. The two estimates come from puncturing high-girth Cayley graphs and counting alternating trails of distinct labels. In five factors we obtain \(126/71\le c_5\le228/125\). We also give an exact dominant-factor regime and small products for which increasing a factor decreases the metric dimension.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 05C12, 05C76.\\
+\textit{Key words.} Metric dimension, Hamming graph, Cartesian product, resolving set, static black-peg Mastermind.
+
+\section{Introduction}
+
+A landmark in a product of cliques measures how many coordinates of a vertex agree with its own. How many landmarks suffice to recover an unknown vertex when the number of coordinates is fixed and their alphabets grow? For a graph \(G\), a set \(Q\subseteq V(G)\) is \emph{resolving} if the vector \((d_G(x,r))_{r\in Q}\) distinguishes the vertices \(x\). Its minimum size is the metric dimension. We write
+\[
+ D_d(a_1,\ldots,a_d)=\dim(K_{a_1}\mathbin{\square}\cdots\mathbin{\square}K_{a_d}),
+ \qquad H(d,a)=K_a^{\square d}.
+\]
+All finite orders are positive. A factor of order one can be suppressed, and the one-vertex graph has dimension zero.
+
+For two cliques the exact answer is due to C\'aceres et al.~\cite{caceres}. For three equal cliques, J\"ager and Drewes~\cite{jd} found \(D_3(a,a,a)=\lfloor3a/2\rfloor\) for \(a\ge2\). Gledel and J\"ager~\cite{gj,gjf} treated unequal orders \(a\le b\le c\). They determined \(D_3\) when \(3a\le b+c\), including the exceptional boundary value \(D_3(4,6,6)=8\). In the strict balanced range \(3a>b+c\) their general bounds differ by one. Jung~\cite{jungodd} proved the lower bound \(\lfloor n/2\rfloor\) for odd sums \(n=a+b+c\ge5\) and verified four further even-sum cases. The even-sum lower bound of Wu and Peng~\cite{wp} gives \(\lfloor(a+b+c)/2\rfloor\) throughout the strict range, apart from the one-vertex graph.
+
+Thus every proper projection of a four-factor product is understood. For small four-factor products, Jung~\cite{jungtable} tabulated 114 cells with \(14\le a_1+a_2+a_3+a_4\le22\) via SAT/DRAT proofs. In general, a fourth coordinate allows two positive and two negative contributions to cancel at a single landmark and couples color classes across projections. An optimal resolving set must control both effects.
+
+For \(x\in[0,\infty)^d\) take positive orders \(a_i(t)=\max(1,\lfloor tx_i\rfloor)\). Write \(\Phi_d(x)\) for the limit of \(D_d(a(t))/t\), when it exists. A zero coordinate denotes a vanishing growth rate. On the diagonal put \(c_d=\Phi_d(1,\ldots,1)\).
+
+\Needspace{15\baselineskip}
+\begin{theorem}[Four factors]\label{th:four}
+For \(0\le s\le u\le v\le A\), put
+\[
+ \begin{split}
+ P&=\max\{A,\;2(v+A)/3,\;(u+v+A)/2\},\\
+ L&=(4A+6(s+u+v))/13,\qquad
+ m=\max\{0,\min(3s-A-u,\,3u-A-v)\}.
+ \end{split}
+\]
+The limit exists, and
+\begin{equation}\label{eq:phi}
+ \Phi_4(s,u,v,A)=\max\{P,\;L-2m/247\}.
+\end{equation}
+For every integer \(1\le s\le u\le v\le A\),
+\begin{equation}\label{eq:error}
+ \Phi_4(s,u,v,A)-26\ \le\ D_4(s,u,v,A)\ \le\ \Phi_4(s,u,v,A)+23.
+\end{equation}
+In particular \(c_4=32/19\), and \(D_4(19k,19k,19k,19k)\le32k\) for every positive integer \(k\).
+\end{theorem}
+
+\begin{theorem}[The diagonal in arbitrary dimension]\label{th:gap}
+For every fixed \(d\ge2\) the limit \(c_d\) exists and \(c_d<2\). As \(d\to\infty\),
+\[
+ \log\frac{1}{2-c_d}=\Theta(d\log d).
+\]
+\end{theorem}
+
+\begin{theorem}[Five factors]\label{th:five}
+The five-factor diagonal satisfies
+\[
+                         \frac{126}{71}\le c_5\le\frac{228}{125}.
+\]
+\end{theorem}
+
+The four-factor proof assigns each pair of edge labels to a type of singleton that can occur at both ends of a two-edge path. In four coordinates this assignment is a tournament. Two tournament classes support different bounds. Their switch at \(3s=A+u\), visible on the slice \(u=v=A\), produces the downward change in slope. In five coordinates each pair has three eligible owners. We bound the cost of each of the resulting ownership patterns and give a construction that mixes two and three matching labels. For large \(d\), a path of length two captures too little of the structure. The orderings of a much longer path give the factorials in the estimate for \(2-c_d\).
+
+The proper-subproduct term \(P\) is itself convex. The change in the four-factor term can already be seen by varying the smallest order alone. We record the slices here and prove them, with the full equality criterion for \(P\), in Section~\ref{sec:consequences}.
+
+\begin{corollary}[Unequal slices and nonconvexity]\label{cor:slices}
+For \(0\le s,b\le A\),
+\[
+\begin{aligned}
+ \Phi_4(s,A,A,A)&=
+ \begin{cases}
+ 3A/2 & 0\le s\le 7A/12,\\
+ (16A+6s)/13 & 7A/12\le s\le2A/3,\\
+ (308A+108s)/247 & 2A/3\le s\le A,
+ \end{cases}\\[2pt]
+ \Phi_4(s,s,A,A)&=
+ \begin{cases}
+ 4A/3 & 0\le s\le11A/18,\\
+ (10A+12s)/13 & 11A/18\le s\le2A/3,\\
+ (194A+222s)/247 & 2A/3\le s\le A,
+ \end{cases}\\
+ \Phi_4(b,b,b,A)&=\max\{A,(6A+26b)/19\}.
+\end{aligned}
+\]
+For \(A>0\) the first slice has left derivative \(6/13\) and right derivative \(108/247\) at \(s=2A/3\). Hence \(\Phi_4\) is nonconvex.
+\end{corollary}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=7.15cm,y=20cm]
+  \draw[->,ink] (0,-.012)--(1.035,-.012);
+  \draw[->,ink] (0,-.012)--(0,.212);
+  \foreach \y/\lab in {0/{3/2},.1/{8/5},.18421053/{32/19}} {
+    \draw[rulegray] (-.008,\y)--(0,\y);
+    \node[left] at (-.01,\y){\(\lab\)};
+  }
+  \draw[rulegray,densely dotted] (0,.18421053)--(1,.18421053);
+  \foreach \x/\v in {0/{0},.5833333/{\tfrac{7}{12}},.6666667/{\tfrac{2}{3}},1/{1}}{
+    \draw[ink] (\x,-.012)--(\x,-.016);
+    \node[below,font=\footnotesize] at (\x,-.017){\(\v\)};
+  }
+  \draw[rulegray,densely dotted] (.6666667,-.01)--(.6666667,.03846154);
+  \draw[ink,line width=1.35pt] (0,0)--(.5833333,0);
+  \draw[rust,line width=1.6pt] (.5833333,0)--(.6666667,.03846154);
+  \draw[lake,line width=1.35pt] (.6666667,.03846154)--(1,.18421053);
+  \foreach \x/\y in {.5833333/0,.6666667/.03846154,1/.18421053}
+     \fill[ink] (\x,\y) circle[radius=1.5pt];
+  \node[anchor=west] at (0,.23){\(\Phi_4(s,A,A,A)/A\)};
+  \node[anchor=east] at (1.035,-.048){\(x=s/A\)};
+\end{scope}
+\begin{scope}[shift={(9.05cm,1.5cm)},x=3.85cm,y=.29cm]
+  \node[anchor=west,align=left,font=\footnotesize] at (-.03,10.55){Difference from the middle line\\in units of \(10^{-3}\)};
+  \draw[->,ink] (0,-8.8)--(0,3.8);
+  \draw[->,ink] (0,0)--(1.05,0);
+  \draw[rulegray,densely dotted] (0,-8)--(1,-8);
+  \node[left,font=\footnotesize] at (0,0){\(0\)};
+  \node[left,font=\footnotesize] at (0,-8){\(-8\)};
+  \draw[rust,line width=1.45pt] (0,0)--(.2,0);
+  \draw[lake,line width=1.3pt] (.2,0)--(1,-8.09717);
+  \fill[ink] (.2,0) circle[radius=1.4pt];
+  \node[above,font=\footnotesize] at (.2,0){\(2/3\)};
+  \node[above,font=\footnotesize] at (1,0){\(1\)};
+  \node[below right,font=\footnotesize] at (.97,-8.55){\(x\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The horizontal segment has height \(3/2\). The next segments follow \((16+6x)/13\) and \((308+108x)/247\). At right, subtracting the middle line makes the small downward change in slope visible. The right panel starts at \(x=7/12\).}\label{fig:slice}
+\end{figure}
+
+\section{Color classes and copying}\label{sec:copy}
+
+We use \emph{peg} for a coordinate, \emph{color} for one of its values, and \emph{row} for a landmark. A board is a list of rows. Repetitions may be removed once a construction is complete. For color \(c\) on peg \(i\) let \(C_i(c)\) be the set of rows on which that color occurs. Write \(\ind_C\) for its incidence vector. The vector of agreements with a secret \(x\) is \(\sum_i\ind_{C_i(x_i)}\). Subtracting its entries from \(d\) gives the distance vector.
+
+A \emph{partial relation} is an equality of two sums of these vectors, with at most one color per peg on each side. Cancel identical peg-color choices. At least one choice must remain. Its \emph{signature} is the pair \((M,N)\) of remaining peg sets. An unused color contributes the zero vector and still counts as a choice. A board resolves exactly when there is no relation with \(M=N\). Indeed a collision gives such a relation by cancellation, and a relation with equal peg sets can be completed by identical choices elsewhere. In particular, a resolving board misses at most one color on each peg. Sums of vectors throughout this paper count multiplicities.
+
+In a disjoint union of boards give every block a fresh palette on every peg. Call a resolving board \emph{repeatable} if all positive numbers of identical copies resolve. The following observation lets us work with boards whose local obstructions have no exceptional rows.
+
+\begin{lemma}[Copying and augmentation]\label{lem:copy}
+A resolving board is repeatable precisely when it has no partial relation with \(M\cap N=\varnothing\). If all orders are at least two, at most
+\[
+ C_d=1+(3^d-2^{d+1}+1)/2
+\]
+additional rows make a resolving board repeatable.
+\end{lemma}
+\begin{proof}
+Place a disjoint-mask relation on one copy and its reverse on a second. Their union is balanced. Conversely, given a collision on several copies, sum its two response vectors over corresponding row positions. Resolution on the original board forces the two underlying colors to agree on every peg. Any surviving peg has moved its color to another copy. Restriction to any copy touched by a move therefore gives a disjoint-mask relation.
+
+Append one row using any missing color on its peg. Both sides of every remaining disjoint-mask relation are now nonempty. For a fixed pair of disjoint masks there is at most one assignment of colors giving equality. Subtracting two different assignments would give a nonempty balanced relation. Choose one specified color of the relation and append a row attaining that color and avoiding the others, using the assumption on orders. Adding rows preserves every previously witnessed inequality. Among the \(3^d\) ordered disjoint mask pairs, \(2^{d+1}-1\) have an empty side. Interchanging the two signs identifies pairs, giving the asserted cost.
+\end{proof}
+
+For several kinds of blocks an exact finite test replaces the copying criterion. Start with \((\varnothing,\varnothing)\). Repeatedly add a block signature, taking a union on each side, whenever the two positive masks are disjoint and the two negative masks are disjoint. All unions of blocks resolve exactly when this closure contains no nonempty balanced pair. In one direction restrict a collision to each active block. In the other realize each summand on a fresh block and fill the unused pegs identically. The two masks of a single summand can overlap.
+
+\begin{lemma}[Changing alphabets]\label{lem:change}
+Shrinking any collection of alphabets costs at most \(d+1\) added rows. Enlarging them costs at most one plus the total increase. Projection onto any subset of pegs resolves the corresponding subproduct.
+\end{lemma}
+\begin{proof}
+For shrinking, recode each discarded query color to a retained color \(0\). Append a zero reference row and a row changing just \(0\) to \(1\) on each shrunk peg whose retained order is at least two. The difference from the reference is \(\ind_{x_i=1}-\ind_{x_i=0}\). It reveals whether a recoded position has introduced a spurious agreement. On an order-one peg this is already known. The original responses of every retained secret can thus be recovered.
+
+For enlargement use the zero reference and one variant for each new color. A positive difference identifies a new color. Two colliding secrets would therefore have the same new coordinates. Replacing these by the same old colors leaves the difference of their old row responses unchanged, contradicting resolution. Finally, hold the omitted secret coordinates fixed in a projection. Their contributions to the difference cancel.
+\end{proof}
+
+\begin{lemma}[Ray limits]\label{lem:limit}
+For fixed \(d\), \(\Phi_d\) exists on the nonnegative orthant, is continuous and positively homogeneous. On a positive integral ray \(u\),
+\[
+ \Phi_d(u)=\inf_{m:\,\min_i mu_i\ge2}\frac{R(mu)}m ,
+\]
+where \(R\) denotes the minimum size of a repeatable board. In particular \(c_d\le c_{d+1}\).
+\end{lemma}
+\begin{proof}
+For all eligible \(m\), \(D_d(mu)\le R(mu)\le D_d(mu)+C_d\). Use \(\lceil n/m\rceil\) copies and shrink to \(nu\). The resulting upper limit of \(D_d(nu)/n\) is at most \(R(mu)/m\), while augmentation gives the opposite lower limit after taking the infimum. Integer rounding also gives the rational-ray limits by rescaling. Lemma~\ref{lem:change}, applied through the coordinatewise maximum, gives
+\[
+ |D_d(a)-D_d(b)|\le\|a-b\|_1+d+2.
+\]
+Thus the limiting values on positive rational points are 1-Lipschitz in the \(\ell^1\) norm. Approximation by those points bounds both limits at every real point by their common continuous extension. The same argument applies to positive orders \(a_i(t)=tx_i+o(t)\), including sublinear orders where \(x_i=0\). Homogeneity follows by rescaling, and monotonicity in \(d\) by projection.
+\end{proof}
+
+\Needspace{7\baselineskip}
+\section{The doubleton graph}\label{sec:local}
+
+A repeatable board uses every color. Two pegs cannot have the same nonempty class, since their difference would give disjoint masks. Write \(V_i\) for the rows singleton on peg \(i\), \(v_i=|V_i|\), and \(T\) for the rows singleton on no peg, with \(t=|T|\). The \(V_i\) are disjoint. If \(q\) is the number of rows, let \(\delta_i=2a_i-q\), \(e_i=\sum_{C\text{ on }i}(|C|-2)_+\), and \(E=\sum_i e_i\). Counting the entries on a peg relative to two per color gives
+\begin{equation}\label{eq:count}
+ v_i=\delta_i+e_i,\qquad q=\sum_i v_i+t=\sum_i\delta_i+E+t .
+\end{equation}
+For every subset \(B\) of pegs, \(\sum_{i\in B}\delta_i\le q\), hence
+\(q\ge2\sum_{i\in B}a_i/(|B|+1)\). In four factors the three largest proper bounds give \(q\ge P\).
+
+Make every doubleton class an edge on its two rows and label it by its peg. The graph is simple, and each label is a matching. A row in \(V_i\) is said to have type \(i\). Let \(N_i(z)\) be the set of labels on edges from \(z\) into \(V_i\).
+
+\begin{lemma}[Local restrictions]\label{lem:local}
+An edge cannot join different types. A pair of labels can belong to \(N_i(z)\) for at most one type \(i\) over all rows \(z\). At a row \(z\in T\) draw \(p\to i\) for \(p\in N_i(z)\). These arrows have distinct tails, and their underlying two-element sets pairwise intersect.
+\end{lemma}
+\begin{proof}
+An edge between distinct types splits into the sum of its endpoint singletons on two other pegs. For the second assertion, let \(e_p,e_r\) be edges to distinct rows \(x,y\in V_i\) from a common row. Then \(\ind_{e_p}-\ind_{e_r}=\ind_{\{x\}}-\ind_{\{y\}}\). Subtract the corresponding identity at a second type \(j\), keeping the same order \(p,r\). This gives a balanced relation, and the distinct singletons on peg \(i\) survive cancellation. Finally, two arrows \(p\to i\), \(r\to j\) at \(z\) give the identity \(\ind_{e_p}+\ind_{\{y\}}=\ind_{e_r}+\ind_{\{x\}}\), where \(x,y\) are the respective typed endpoints. Four distinct indices would give disjoint masks. Each tail occurs at most once because a label is a matching.
+\end{proof}
+
+In four factors, assign each label pair \(\{p,r\}\) to the type that witnesses it, choosing either of its two complementary indices if it has no witness. Orient the edge between the two eligible types towards the loser, so its owner wins. At any row the labels in \(N_i(z)\) form a clique of pairs owned by \(i\). A type owning all three pairs is a \emph{source}. Formula~\eqref{eq:count} alone suggests \(q=8a/5\) on the diagonal by setting \(t=E=0\). At equality every type is present and each row of type \(i\) has three matching neighbors of type \(i\). All four types would have to be sources in a single tournament. Already a two-edge path excludes this design.
+
+If the tournament has no source, each typed row has at least one \emph{noninternal} position away from its singleton. Its class has size at least three, or its edge goes to \(T\). A pairwise intersecting collection of two-element sets lies in a star or a triangle. Indeed two intersecting edges determine their common vertex, and an edge avoiding it must join their other ends. A triangle has only three possible tails. Four distinct tails in a star would send three edges into its center type, making that type a source. Thus \(T\) pays for at most \(3t\) noninternal positions, and large classes pay for at most \(3E\), since \(k\le3(k-2)\) for \(k\ge3\). Now \(3(t+E)\ge\sum_i v_i\ge\sum_i\delta_i\). By~\eqref{eq:count},
+\begin{equation}\label{eq:nosource}
+ 19q\ge8\sum_i a_i \qquad\text{if the tournament has no source}.
+\end{equation}
+
+There are 24 labeled transitive tournaments and 8 with a source above a directed triangle. The remaining 32 have sorted outdegrees \((1,1,2,2)\) or \((0,2,2,2)\), with 24 and 8 orientations respectively. These counts follow by orienting the six edges independently. We call the first two source cases transitive and cyclic, referring in the latter case to the triangle below the source.
+
+
+\Needspace{8\baselineskip}
+\section{Two source tournaments}\label{sec:facets}
+
+Put the source on peg \(0\) and call \(1,2,3\) the peripheral pegs. In the order \(01,02,03,12,13,23\) of label pairs we may take their owners to be \((2,1,1,0,0,0)\) for the transitive tournament and \((3,1,2,0,0,0)\) for the cyclic tournament. We will prove
+\begin{equation}\label{eq:facets}
+ \begin{aligned}
+ 13q&\ge4a_0+6a_1+6a_2+6a_3 &&\text{(transitive)},\\
+ 247q&\ge78a_0+114a_1+116a_2+108a_3 &&\text{(cyclic)}.
+ \end{aligned}
+\end{equation}
+The second inequality also holds with the three peripheral coefficients cyclically rotated.
+
+\subsection{Six edges through two centers}
+
+At a row of \(T\), called a center, a spoke is an edge leading to a typed row. Disjoint arrows in Lemma~\ref{lem:local} already prevent four arbitrary spokes from meeting there. Three spokes can survive that restriction. Pairing their centers on the source peg suggests a diagonal construction with ratio \(5/3\). For example, combining a tetrahedron with four centers and twelve peripheral rows gives 20 rows on 12 colors per peg when the centers are paired as in Section~\ref{sec:blocks}. The three spokes form an allowed configuration at either center. Their internal neighbors on opposite sides of the pair detect the collision.
+
+For a spoke \(p\to i\) with \(p,i>0\), let \(c=6-p-i\) be the third peripheral peg. At the typed endpoint \(v\), a position is \emph{internal} when it is paired to another row of the same type. Assign the spoke grade zero if \(c\) is noninternal, grade one if \(c\) is internal but its partner \(v_c\) is noninternal on peg \(0\), and grade two if both positions are internal. All other spokes have grade zero.
+
+Suppose \(z,z'\in T\) form a \(0\)-edge. Take a grade-two spoke \(p\to i\) at \(z\) and a spoke \(r\to j\) of positive grade at \(z'\). Put \(c'=6-r-j\). Reading from type \(i\) to type \(j\) gives the six labels \(0,c,p,0,r,c'\) in Figure~\ref{fig:path}. Include the singleton at either end and sign the eight classes alternately. The two signed sums agree at every row, by cancellation at successive vertices of the walk. This remains true when a vertex is visited twice. Consequently the combination
+\begin{equation}\label{eq:cross}
+             |\{i,c,0,c'\}|=|\{0,p,r,j\}|=4
+\end{equation}
+is forbidden. Each sign would use every peg once. On peg \(0\) one class lies inside \(V_i\) and the other joins \(z,z'\). For instance \(i=1,p=3,j=2,r=1\) gives a forbidden walk. In the cyclic construction below the source positions at the centers form triples, removing this \(0\)-edge. The additional cost changes the diagonal ratio from the paired-center candidate to \(32/19\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.72cm,y=1cm,font=\small]
+ \fill[lake!6,rounded corners=3pt] (-.33,-.37) rectangle (2.33,.41);
+ \fill[black!5,rounded corners=3pt] (2.67,-.37) rectangle (4.33,.41);
+ \fill[rust!6,rounded corners=3pt] (4.67,-.37) rectangle (6.33,.41);
+ \foreach \x/\lab in {0/0,2/p,4/r}{
+  \draw[rust,densely dashed,line width=1.3pt] (\x,0)--(\x+1,0);
+  \node[above,rust] at (\x+.5,.03){\(\lab\)};
+ }
+ \foreach \x/\lab in {1/c,3/0,5/{c'}}{
+  \draw[lake,line width=1.3pt] (\x,0)--(\x+1,0);
+  \node[above,lake] at (\x+.5,.03){\(\lab\)};
+ }
+ \foreach \x in {0,...,6} \fill[ink] (\x,0) circle[radius=2.2pt];
+ \node[below] at (3,-.04){\(z\)};
+ \node[below] at (4,-.04){\(z'\)};
+ \node at (1,-.68){type \(i\)};
+ \node at (3.5,-.68){centers in \(T\)};
+ \node at (5.5,-.68){type \(j\)};
+ \node[above,lake] at (0,.52){singleton \(+i\)};
+ \node[above,rust] at (6,.52){singleton \(-j\)};
+\end{tikzpicture}
+\caption{A cross-type exchange. Solid edges have positive sign and dashed edges negative sign. For \(i=1,p=3,j=2,r=1\), the positive peg list is \((1,2,0,3)\) and the negative list is \((0,3,1,2)\). On peg \(0\) the internal edge at the left is distinct from the edge between centers.}\label{fig:path}
+\end{figure}
+
+\subsection{An integer discharging certificate}
+
+The grade of a spoke depends on its typed endpoint and on one internal neighbor. A charge put on that spoke can therefore account for information that is inaccessible at the center alone. Table~\ref{tab:prices} gives integer charges. The signed correction \(F\) is transported between the ends of an internal edge, so it disappears on summation.
+
+Write \((W,B)=((4,6,6,6),13)\) in the transitive case and \(((78,114,116,108),247)\) in the cyclic case, and let \(\rho=1,2\), respectively. A row \(v\) has capacity \(\kappa_p(v)=6,3,2\) at a singleton, a doubleton, or a larger class on peg \(p\). Each color receives at least six units on its rows. Thus it suffices to show that the total row score
+\(d(v)=\rho(\sum_pW_p\kappa_p(v)-6B)\) is nonpositive.
+
+\begin{table}[htbp]\centering
+\caption{Transfers for the two source tournaments. A triple is the spoke payment \(S_{pi}(g)\) for \(g=0,1,2\). A single entry applies at grade zero. All payments into type \(0\) vanish. Only the displayed internal corrections are used.}\label{tab:prices}
+\smallskip
+\begin{tabular}{c@{\qquad}rr@{\qquad}rr}
+\toprule
+ &\multicolumn{2}{c}{Transitive}&\multicolumn{2}{c}{Cyclic}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\(p\to i\)&\(S_{pi}\)&\(F_{pi}\)&\(S_{pi}\)&\(F_{pi}\)\\
+\midrule
+\(0\to1\)&1& &99&\\
+\(0\to2\)&4& &57&\\
+\(0\to3\)&4& &153&\\
+\(1\to2\)&\(2,2,0\)&4&\(114,171,228\)&\(-171\)\\
+\(1\to3\)&\(2,2,0\)&\(-2\)&\(99,27,0\)&153\\
+\(2\to1\)&\(4,5,6\)&1&\(99,117,0\)&99\\
+\(2\to3\)&\(4,2,0\)&\(-2\)&\(81,27,180\)&\(-27\)\\
+\(3\to1\)&\(2,5,6\)&1&\(117,117,216\)&\(-117\)\\
+\(3\to2\)&\(4,2,6\)&\(-2\)&\(114,171,0\)&57\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For \(v\in V_i\) let \(I(v)\) be its internal labels and put \(b(v)=\ind_{\{0\in I(v)\}}\). Write \(v_p\) for its partner on an internal edge of label \(p\). The typed-row test is
+\begin{equation}\label{eq:typed}
+ d(v)\ \le\ \sum_{\text{spokes at }v} S_{pi}(g)
+       +\sum_{\substack{p\in I(v)\\p,i>0}}F_{pi}\bigl(b(v)-b(v_p)\bigr).
+\end{equation}
+At a center \(z\) set \(d'(z)=d(z)+\sum_{\text{spokes at }z}S_{pi}(g)\). Test \(d'(z)\le0\) when the \(0\)-position is large or paired to a typed row. For a \(0\)-edge in \(T\) test \(d'(z)+d'(z')\le0\). Each spoke is incident to exactly one typed row and one center. Upon summing, its payment cancels, as do the two opposite corrections on each internal peer edge. These tests give~\eqref{eq:facets}.
+
+Here are the complete ranges and operations for checking the inequalities in Table~\ref{tab:prices}. Every row of an arbitrary board occurs in one of the following profiles.
+
+\begin{enumerate}
+\item At type \(i\), choose independently internal, spoke, or large for each of the other three labels. Keep \(I\) when every pair in \(I\) is owned by \(i\). For each internal \(p>0\) with \(i>0\), try both bits \(b(v_p)\). For a peer spoke at such a row the grade is \(1+b(v_c)\) if \(c\in I\), and zero otherwise. Substitution in~\eqref{eq:typed} tests the typed profile.
+\item At a center, each of the four labels may go to a type different from that label, go to a center, or be large. Reject disjoint arrows and any pair entering a common type that does not own it. Give every peripheral-to-peripheral spoke every grade independently. Calculate \(d'\), retaining its maximum for each list of positive-grade triples \((p,i,g)\) when the \(0\)-partner is a center. All other profiles are tested singly.
+\item Form unordered pairs of the retained lists, allowing equal lists. Discard a pair exactly when a grade-two spoke on either list and a positive-grade spoke on the other satisfy~\eqref{eq:cross}. For each remaining pair add the two maxima and test the sign.
+\end{enumerate}
+
+For each tournament the enumeration gives 123 typed profiles and 1,053 center profiles, including 702 tested singly. There are 65 retained lists. Of their 2,145 unordered pairs, 1,525 are forbidden and 620 pass the score test. The minimum slack in each of the three tests is zero. In particular, permitting extra choices of grades in the second test does not affect validity. The integer loops and the table appear together in \file{four_factor_facets.py}.
+
+\subsection{Forgetting the labels}
+
+For the rest of the four-factor calculation, the sorted coordinate order in vectors of coefficients is \((A,v,u,s)\). Write
+\[
+ E_1=(78A+114v+116u+108s)/247,\quad
+ E_2=(78A+116v+108u+114s)/247,\quad G=\max(E_1,E_2).
+\]
+In the transitive case the smallest right side of~\eqref{eq:facets} puts the source on \(A\), giving \(L\). In the cyclic case exchanging the largest order with the source decreases every rotated bound, since \(78\) is the smallest coefficient. One cyclic orientation of the three peripheral orders has a rotation assigning \(116,114,108\) in decreasing order to \(v,u,s\). This is at least both \(247E_1-78A\) and \(247E_2-78A\). In the other orientation the three rotations assign \((114,116,108),(116,108,114),(108,114,116)\). The third is bounded by the first because \(6v+2u\ge8s\). Thus the least cyclic bound is \(G\).
+
+The source-free bound~\eqref{eq:nosource} is at least \(G\). Indeed \(8/19=104/247\), and the excess \(26A\) at the largest order covers the peripheral coefficient increases, whose sum is 26. Every repeatable board consequently satisfies
+\begin{equation}\label{eq:lower}
+                      q\ \ge\ \max\{P,\min(L,G)\}.
+\end{equation}
+The maximum of \(L\) and \(G\) would require the same board to meet the bounds of both source tournaments.
+
+\section{Blocks attaining the four-factor bound}\label{sec:blocks}
+
+To realize the minimum in~\eqref{eq:lower}, we need two families of blocks. Repeating a block with good color counts can fail if it admits a partial relation that another block can reverse. We describe the partitions first, then check exactly which relations can be combined.
+
+\subsection{Three elementary partitions}
+
+The \emph{tetrahedron} \(U\) has rows \(j=0,1,2,3\). Peg \(0\) is singleton. Pegs \(1,2,3\) give respectively the matchings \(01|23,\ 02|13,\ 03|12\) of \(K_4\). Vertical bars separate classes.
+
+In \(H(i;p,r)\) the rows are \(\mathbb Z/6\). Peg \(i\) is singleton, \(p\) gives \(01|23|45\), \(r\) gives \(12|34|50\), and the fourth peg gives \(024|135\). Let \(H_i\) use the two other labels of \(\{0,1,2\}\) in increasing order as \(p,r\), for \(i=0,1,2\). Set
+\[
+ K=H(1;0,3),\qquad C_i=H(i;0,1+(i\bmod3))\quad(1\le i\le3).
+\]
+
+The block \(V\) has rows \((h,j)\) with \(0\le h\le3\), \(j\in\mathbb Z/6\). On peg \(0\) give layer zero the classes \(012|345\) and give each other layer the matching \(01|23|45\). On peripheral peg \(p\) give layer \(p\) six singletons, pair \((0,j)\) with \((1+(p\bmod3),j)\) for each \(j\), and put \(12|34|50\) on the remaining layer. Distinct classes on each peg have fresh colors. The construction with paired centers discussed above uses the same four layers of length four, the even and shifted matchings of a four-cycle on the peripheral layers, and \(01|23\) on the source peg of layer zero. Every center then has three grade-two spokes. A pair of centers realizes~\eqref{eq:cross} with \(i=1,p=3,j=2,r=1\).
+
+\begin{table}[htbp]\centering
+\caption{The two compatible families. The vector lists the numbers of colors on pegs \(0,1,2,3\), followed by the row count.}\label{tab:blocks}
+\smallskip
+\begin{tabular}{cl@{\qquad}cl}
+\toprule
+Transitive&Profile&Cyclic&Profile\\
+\midrule
+\(U\)&\((4,2,2,2\,;\,4)\)&\(U\)&\((4,2,2,2\,;\,4)\)\\
+\(H_1\)&\((3,6,3,2\,;\,6)\)&\(V\)&\((11,15,15,15\,;\,24)\)\\
+\(H_2\)&\((3,3,6,2\,;\,6)\)&\(C_1\)&\((3,6,3,2\,;\,6)\)\\
+\(K\)&\((3,6,2,3\,;\,6)\)&\(C_2\)&\((3,2,6,3\,;\,6)\)\\
+&&\(C_3\)&\((3,3,2,6\,;\,6)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:libraries}
+Every nonempty disjoint union within either family of Table~\ref{tab:blocks} is repeatable. The transitive family may also include \(H_0\).
+\end{lemma}
+\begin{proof}
+Encode a color class \(C\) as \(w(C)=\sum_{j\in C}5^j\), with rows numbered from zero. Every sum of at most four contributions has digits equal to its row multiplicities. On each peg choose either a color or an absent symbol, and group the resulting tuples by their integer sum, omitting the absent symbols. For each pair within a group, cancel matching choices peg by peg and insert both orientations of the remaining mask pair. This enumerates all reduced partial relations.
+
+The tetrahedron gives just the six signatures \((\{0,p\},\{0,r\})\), with \(p,r\) distinct peripheral pegs. Each \(H(i;p,r)\) gives the two signatures obtained by transferring between \(p\) and \(r\) with \(i\) on both sides. The block \(V\) gives 32 signatures. Applying the closure in Section~\ref{sec:copy} gives 13 states for \(U,H_0,H_1,H_2,K\) and 39 for \(U,V,C_1,C_2,C_3\), including the empty state in both counts. Neither has a nonempty balanced state. These bounds can be checked by the two loops \file{partial_masks} and \file{closure} in \file{boards.py}. With these labels \(H_0\) or \(H_1\) can also be added to \(U,V\) individually, whereas \(U,V,H_2\) gives a collision.
+\end{proof}
+
+In particular \(hU+kV\) has orders \((4h+11k,2h+15k,2h+15k,2h+15k)\) and \(4h+24k\) rows whenever \(h,k\ge0\) are integers with \(h+k>0\). The diagonal choice is \(2U+V\). Its typed row counts are \((8,6,6,6)\), its excess vector is \((2,0,0,0)\), and its six centers lie in the two source triples. It resolves all \(19^4=130321\) secrets. Copying and shrinking already give \(D_4(a,a,a,a)\le32\lceil a/19\rceil+5\). Two simpler repeatable diagonal boards are the four blocks \(H(i;i+1,i+2)\) with labels modulo four, of total profile \((14,14,14,14\,;\,24)\), and \(U+C_1+C_2+C_3\), of profile \((13,13,13,13\,;\,22)\). At most two transfers fit on four pegs, and the first board uses a different transfer pair at each type. Two transfers of the same type would reuse its singleton peg on both signs. The second belongs to the cyclic family.
+
+\subsection{Cones of attainable profiles}
+
+For block color vectors \(b_j\) and row counts \(\ell_j\), the real cost to cover \(x=(A,v,u,s)\) is the least \(\sum_j\ell_j n_j\) with \(n_j\ge0\) and \(\sum_j b_jn_j\ge x\) coordinatewise. Surplus colors may subsequently be removed. The corresponding dual polytope consists of \(y\ge0\) with \(b_j\cdot y\le\ell_j\). Its maximum \(y\cdot x\) equals the real cost by linear programming duality. We also give direct block decompositions below, so attainment can be checked without invoking duality.
+
+Intersect every four independent boundary planes of the dual polytope, retaining intersections that satisfy all inequalities. At a vertex the tight normals span the space, since otherwise a short displacement perpendicular to them is feasible in either direction. Thus the enumeration includes every vertex. Each polytope is bounded because \(U\) has four positive orders. On decreasing \(x\) we may discard \(y\) if another vertex dominates all its prefix sums, by summation by parts. For the transitive family the remaining forms are \(A,2(A+v)/3,(A+v+u)/2,L,L'\), and for the cyclic family they are \(A,2(A+v)/3,E_1,E_2,X,Y\), where
+\[
+ L'=(2v+6u+18s)/13,\quad X=(6A+6v+8u)/13,\quad Y=(6A+8v+6s)/13 .
+\]
+Thus the two costs are
+\begin{equation}\label{eq:costs}
+ F_{\tr}=\max(P,L,L'),\qquad F_{\cy}=\max\{A,2(A+v)/3,G,X,Y\}.
+\end{equation}
+The larger polytope has just nine defining inequalities, giving at most \(\binom94=126\) four-wise intersections. The generator data are precisely Table~\ref{tab:blocks}. The routine \file{library_vertices} solves the systems by rational elimination.
+
+Here is how the two cones meet. Put \(x_1=A+u-3s,\ x_2=A+v-3u\). Direct subtraction gives
+\[
+ X-L=2x_1/13,\quad Y-L=2x_2/13,\quad
+ E_j-L=2x_j/247\quad(j=1,2),\quad L'-L=4(3s-A-v)/13.
+\]
+If \(\max(x_1,x_2)\ge0\), then \(3s\le A+v\), so \(L'\le L\), while \(G\ge L\). The transitive cost equals~\eqref{eq:lower}. If \(\max(x_1,x_2)\le0\), then \(\max(X,Y)\le G\le L\); the cyclic cost is at most \(\max(P,G)\). In either case there are real block coefficients at the lower bound. Moreover \(\min(L,G)=L-2m/247\). This proves the formula on real cones.
+
+For an independent primal calculation, cut the ordered orthant into the four regions (the first two can overlap)
+\[
+ x_1\ge0,\quad x_2\ge0,\quad 0\ge x_1\ge x_2,\quad 0\ge x_2\ge x_1 .
+\]
+Use the family indicated above in each. Cut again by which of the three proper forms or the active four-factor form \(L,L,E_1,E_2\), respectively, is largest. On \(A=1\) each part is a bounded polytope, since \(0\le s\le u\le v\le1\). Its vertices are the feasible intersections of three independent face equations. The four lists have respectively \(11,9,4,4\) distinct rays. Table~\ref{tab:rays} gives all 14 rays in their union. Every point other than a vertex lies on a segment whose ends belong to strictly smaller faces of its minimal face. Induction on dimension writes the point as a convex combination of vertices. Interpolating the coefficients in the same family proves the upper bound throughout that part.
+
+\begin{table}[htbp]\centering
+\caption{Block coefficients on primitive rays, in the orders of Table~\ref{tab:blocks}. A blank means that the family is unused in the indicated subdivision. Multiplying a row by a common denominator gives literal blocks.}\label{tab:rays}
+\smallskip\small
+\begin{tabular}{ccc}
+\toprule
+\((A,v,u,s)\)&\((U,H_1,H_2,K)\)&\((U,V,C_1,C_2,C_3)\)\\
+\midrule
+\((1,0,0,0)\)&\((1/4,0,0,0)\)&\\
+\((1,1,0,0)\)&\((1/6,1/9,0,0)\)&\\
+\((1,1,1,0)\)&\((1/8,1/12,1/12,0)\)&\\
+\((1,1,1,1)\)&&\((2/19,1/19,0,0,0)\)\\
+\((2,1,0,0)\)&\((1/2,0,0,0)\)&\\
+\((2,1,1,0)\)&\((1/2,0,0,0)\)&\\
+\((2,1,1,1)\)&\((1/2,0,0,0)\)&\((1/2,0,0,0,0)\)\\
+\((2,2,1,1)\)&\((1/3,2/9,0,0)\)&\\
+\((3,3,2,0)\)&\((1/2,1/3,0,0)\)&\\
+\((3,3,2,2)\)&\((6/13,0,1/13,4/13)\)&\((6/13,0,4/13,0,1/13)\)\\
+\((3,3,3,2)\)&\((9/26,0,4/13,3/13)\)&\((9/26,0,4/13,3/13,0)\)\\
+\((9,9,6,5)\)&\((3/2,1,0,0)\)&\((3/2,0,1,0,0)\)\\
+\((12,12,12,7)\)&\((3/2,1,1,0)\)&\\
+\((18,18,11,11)\)&\((3,1,0,1)\)&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Uniform rounding}
+
+Rounding up a fractional six-row block can waste almost six rows. Three tetrahedra dominate its four color counts, so we may transfer its fractional part to a single pool of tetrahedra before any of those are rounded. For a fraction \(f\in[0,1)\), keep the whole blocks and pay the smaller of \(6(1-f)\) for one more six-row block and \(6f\) in extra cost for \(3f\) tetrahedra. The smaller charge is at most three. For \(V\), use \(15f/2\) tetrahedra or round up, paying at most \(\min(6f,24(1-f))\le24/5\). Round the combined tetrahedron coefficient up at an additional cost less than four, and shrink to the required orders for at most five rows. Either family uses at most three six-row types. Thus the excess is less than \(9+24/5+4+5<23\).
+
+When \(s\ge2\), Lemma~\ref{lem:copy} and~\eqref{eq:lower} lose at most \(C_4=26\) rows. When \(s=1\), project onto the three largest factors. Enlarge their unit orders to two if necessary, at cost at most four, and augment at cost \(C_3=7\). The subset inequalities following~\eqref{eq:count} give \(D_4\ge P-11\). At \(s=0\) we have \(L\le(A+v+u)/2\). Increasing \(s\) to one adds \(6/13\) to \(L\), so the expression in~\eqref{eq:phi} is at most \(P+6/13\). This proves~\eqref{eq:error} in the last case as well. Dividing by the scale and using continuity and homogeneity of the displayed expression identifies it with the limit~\eqref{eq:phi}. This completes the proof of Theorem~\ref{th:four}.
+
+
+\section{Proper subproducts and a dominant factor}\label{sec:consequences}
+
+With one rate zero,~\eqref{eq:phi} reduces to \(P\), and a factor of order one changes no distances. Thus \(P\) is the leading term of the largest three-factor projection. It also dominates the leading term of every other proper projection because its three forms increase in each retained order. The corresponding assertion for the finite orders would require monotonicity in the orders, which fails even for four very small cliques.
+
+\begin{corollary}[The proper-subproduct equality locus]\label{cor:locus}
+For any active form for \(P\), the corresponding condition below is necessary and sufficient for \(\Phi_4=P\).
+\[
+\begin{array}{ll}
+P=A                              &\text{throughout this region},\\
+P=2(A+v)/3                       &s+u\le(2P+A)/3,\\
+P=(A+v+u)/2                      &6s\le P+2A .
+\end{array}
+\]
+The tests coincide at ties.
+\end{corollary}
+\begin{proof}
+If \(P=A\), then \(A\ge2v\), whence \(m=0\) and \(L\le A\). If \(P=2(A+v)/3\), then \(3u\le A+v\), so again \(m=0\). Rearranging \(L\le P\) gives the second test. Finally let \(P=(A+v+u)/2\), \(g=3s-A-u\) and \(h=3u-A-v\). Here \(26(L-P)=4g+h\). If \(m>0\), then \(4g+h\ge5m>52m/247\), so the correction in~\eqref{eq:phi} still leaves \(\Phi_4>P\). If \(m=0\), the condition is \(L\le P\), equivalent to \(6s\le P+2A\). When \(m>0\) this last condition already fails. Each criterion is equivalent to the same equality wherever its form is active.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:slices}]
+On \((s,A,A,A)\), \(P=3A/2\) and \(m=(3s-2A)_+\). The line \(L\) first reaches \(P\) at \(7A/12\). On \((s,s,A,A)\), \(m=(3s-2A)_+\), while \(P=\max(4A/3,A+s/2)\). The first meeting with \(4A/3\) is at \(11A/18\). For \(s\ge2A/3\) the corrected line exceeds \(A+s/2\), as is seen at both ends of that interval. These substitutions give the first two displays and the slope drop in Figure~\ref{fig:slice}. In particular \(6/13=114/247>108/247\), which contradicts monotonicity of the slopes of a convex function on a line. On \((b,b,b,A)\), \(m=(2b-A)_+\); the proper form \(A\) wins at \(A\ge2b\) and the corrected line wins at \(A\le2b\). Continuity covers all common endpoints.
+\end{proof}
+
+On the plane \((s,u,A,A)\), the two parameters in~\eqref{eq:phi} simplify to \(L=(10A+6s+6u)/13\) and \(m=\max(0,\min(3s-A-u,3u-2A))\). The gap above \(P\) can be small on either of the unequal slices. For example, \(\Phi_4(59,100,100,100)=1954/13\) exceeds \(150\) by \(4/13\), and \(\Phi_4(49,49,80,80)=1388/13\) exceeds \(320/3\) by \(4/39\).
+
+On the last slice with \(b\le A<2b\) the leading excess over the largest proper subproduct is \(7(2b-A)/38\). The known three-factor formula gives the finite proper maximum \(\lfloor(A+2b)/2\rfloor\) for \(b\ge2\) there. In particular \(2b-A\ge142\) already forces strict finite separation by~\eqref{eq:error}. A simpler global lower estimate is
+\[
+ D_4(s,u,v,A)\ge(10s+8u+8v+6A)/19-26.
+\]
+Indeed the linear form is at most \(\Phi_4\) on every ray of Table~\ref{tab:rays}, and hence on each of their linearity regions.
+
+\Needspace{9\baselineskip}
+\begin{proposition}[Exact dominant factor]\label{pr:dominant}
+For positive orders and \(d\ge2\),
+\[
+ A\ge 2D_{d-1}(a_1,\ldots,a_{d-1})+1
+ \quad\Longrightarrow\quad D_d(a_1,\ldots,a_{d-1},A)=A-1 .
+\]
+For \(1\le s\le u\le v\le A\), the same equality holds whenever \(A\ge2v+11\). If \(s=u=v=b\) is even, \(A\ge2b+1\) suffices.
+\end{proposition}
+\begin{proof}
+The last peg needs at least \(A-1\) distinct colors among the queries. Take two copies of each row of a minimum resolving board on the first \(d-1\) pegs and extend arbitrarily to \(A-1\) rows. Give them distinct last colors, leaving one unused. A difference between two prefixes gives equal nonzero entries on a pair of duplicated rows. A last-color change can supply at most one positive and one negative unit, and cannot cancel this pair. Equal prefixes leave the last color determined. If the prefix graph has one vertex only, this is the elementary formula for \(K_A\).
+
+For the sharper four-factor assertion we need a three-peg prefix whose response differences avoid \(0,\pm e_r,e_r-e_{r'}\) for distinct secrets. Put \(B=2\lceil v/2\rceil\). Take \(B/2\) copies of \(U\) and remove peg \(0\), leaving three orders \(B\) and \(2B\) rows. A zero difference or a difference \(e_r-e_{r'}\) would contradict Lemma~\ref{lem:libraries} by restoring the singleton peg with one common color or two suitable colors. A unit difference is impossible because each prefix color occurs twice and every response vector sums to six.
+
+Shrink the three orders to \(s,u,v\) by recoding. For the \(k\) shrunk pegs with retained order at least two, append two copies of the reference and of each comparison row of Lemma~\ref{lem:change} if \(k>0\). In any forbidden difference all duplicated entries must be zero, as a nonzero value would occur twice with the same sign. Consequently the guard comparisons give the same zero-color indicator for the two secrets. Correcting the recoded prefix therefore preserves its difference, even on a peg of retained order one. Restriction to the original \(2B\) entries would give a forbidden difference there. Additional filler rows preserve this property since any restriction of a forbidden vector is again of one of the listed forms.
+
+The prefix length is at most \(2B+2(k+1)\le2v+10\), and is \(2b\) for three equal even orders \(b\). Fill to \(A-1\) rows and assign different last colors as before. The avoided differences are exactly those that a change of last color could cancel.
+\end{proof}
+
+\section{Five factors}\label{sec:five}
+
+\subsection{Charging the missing pairs}
+
+With five pegs the ten label pairs each have three eligible owners. A single count of the missing pairs loses information about \emph{which peg} has to supply a large class. We allow separate prices for noninternal positions at each type and for the excess on each peg.
+
+Fix an ownership assignment as in Lemma~\ref{lem:local}. A set of labels different from \(i\) is an \emph{owned clique at \(i\)} if \(i\) owns every pair in it. The empty set and singletons qualify. Call an arrow set allowed if it has distinct tails, no loops, pairwise intersecting underlying pairs, and incoming labels forming an owned clique at every head. Choose nonnegative integers \(h_i,w_{ip}\) for \(p\ne i\), and \(b>0\), such that
+\begin{equation}\label{eq:pricesfive}
+\begin{aligned}
+ h_i&\le\sum_{p\notin H,\,p\ne i}w_{ip}
+        &&\text{for every owned clique \(H\) at \(i\)},\\
+ \sum_{p\to i} w_{ip}&\le b &&\text{for every allowed arrow set},\\
+ 3w_{ip}&\le b+h_p &&(p\ne i).
+\end{aligned}
+\end{equation}
+At \(v\in V_i\), the internal labels form such a clique. Thus its noninternal positions carry weight at least \(h_i\). A doubleton to \(T\) is paid for there, with total charge at most \(bt\). A class on peg \(p\) of size \(k\ge3\) pays at most \(k\max_{i\ne p}w_{ip}\le(k-2)(b+h_p)\). Subtracting \(\sum h_pe_p\) from the resulting inequality and using~\eqref{eq:count} gives
+\begin{equation}\label{eq:fivebound}
+ b(t+E)\ge\sum_i h_i\delta_i,\qquad
+ q\ge\sum_i(1+h_i/b)(2a_i-q).
+\end{equation}
+
+\begin{lemma}\label{lem:fiveprice}
+Every assignment on five pegs has prices satisfying~\eqref{eq:pricesfive} and \(8\sum_i h_i\ge23b\).
+\end{lemma}
+\begin{proof}
+List the ten unordered pairs lexicographically and encode an assignment by its ten owners. Iterate all \(3^{10}=59049\) strings in increasing order. When a string is visited for the first time, mark every image under the 120 permutations of the pegs, relabeling both the pair and its owner. This gives 513 representatives. For 482 of them take \(b=9\). Let \(k_i\) be the maximum size of an owned clique at \(i\), let \(w_{ip}\) be \(0,2,3\) according as \(k_i=4,\,k_i=3,\,k_i\le2\), respectively, and put \(h_i=(4-k_i)w_{ip}\). For the other 31 use Table~\ref{tab:fiveprices} in the appendix.
+
+For each representative and each type \(i\), test the first inequality on every subset of the four other labels whose pairs have owner \(i\). For the second, give each of the five tails independently either no head or one of the four other heads. Discard disjoint arrows and any two distinct tails entering a common head that does not own their pair. Sum \(w_{ip}\) over the retained arrows and compare with \(b\). Test \(3w_{ip}\le b+h_p\) on all 20 positions and finally compare \(8\sum_i h_i\) with \(23b\). These finite comparisons hold for every representative. The integer implementation in \file{five_factor_lower.py} also checks that the union of the relabelings has size 59049 and every tabulated row occurs.
+\end{proof}
+
+On the diagonal with \(\delta=2a-q\ge0\),~\eqref{eq:fivebound} gives \(q\ge(5+23/8)\delta\), or \(71q\ge126a\). For \(\delta<0\) this holds directly. The cost \(C_5\) disappears in the limit, proving the lower bound in Theorem~\ref{th:five}.
+
+\subsection{Tetrahedra joined by triples}
+
+A homogeneous block has a single type \(i\) on all its rows, doubletons on pegs in \(S_i\), and triples elsewhere. Three perfect matchings of a tetrahedron already give good color counts. The extra peg can create an exchange spanning several tetrahedra. A single triple must therefore leave a trace even after matching edges are added. We place the triples along affine lines so that every choice of one or two of them leaves odd parity in more tetrahedra than two singletons can correct.
+
+Use nine tetrahedra indexed by the points of \(\F_3^2\). In each, peg \(i\) has four singleton colors and the three pegs of \(S_i\) are the three perfect matchings of \(K_4\). These colors belong to one tetrahedron only. Index the four row positions of each tetrahedron by the four directions of affine lines. For each line take the row at its own direction in each of its three tetrahedra. The twelve resulting triples partition the 36 rows on the remaining peg, since every point lies on exactly one line of each direction.
+
+Sum a partial relation over each tetrahedron and reduce modulo two. Every matching contributes evenly. One selected triple has odd support in three tetrahedra. Two distinct selected triples have odd support in at least four, since two affine lines meet in at most one point. The singleton peg can supply at most two odd contributions, one per sign. Thus no triple participates. Restricting to the individual tetrahedra now gives exactly the transfers
+\[
+                  (\{i,p\},\{i,r\})\qquad (p,r\in S_i,\ p\ne r)
+\]
+by the tetrahedron computation in Lemma~\ref{lem:libraries}. Any such transfer occupies peg \(i\) on both signs, so only one tetrahedron can be active.
+
+\subsection{Two matching labels and a finite cover}
+
+When there are two triple pegs, the same parity argument no longer isolates either one. Instead choose the incidence graph of the nonsingleton classes to have girth greater than 20. An exchange has at most ten classes. Its support is then a forest, and a leaf count eliminates both kinds of triples at once.
+
+Take six base rows. The two matchings are \(01|23|45\) and \(12|34|50\). The triple partitions are \(024|135\) and \(012|345\). Make a vertex for each class and join it to its constituent rows. Orient each incidence from row to class and assign it a matrix \(M\in\mathrm{SL}_2(\F_{1009})\). Lift that incidence \(u v\) to all edges \((u,g)(v,gM)\) in the regular action. The reverse incidence uses \(M^{-1}\). The 24 matrices in Table~\ref{tab:matrices} specify the entire graph. Within each class the covering map is a bijection on the incident edges, and each lifted row lies in one lifted class on each of the four pegs. Give every lifted row its own fresh singleton on peg \(i\).
+
+For a row \(u\) start a breadth-first search at \((u,I)\) with previous incidence unset. From \((v,g)\) traverse every incidence other than the reverse of the last, and record the new vertex and matrix product modulo 1009. Through depth ten, verify that no pair (vertex, product) occurs twice, including across depths. For each of the six roots one obtains exactly 4,759 different endpoints. The matrix products and the determinant checks are in \file{five_factor_upper.py}. Left multiplication transports these balls to every row fiber. A cycle of length at most 20 in the bipartite cover would yield two different paths of length at most ten from a row of the cycle to its opposite vertex. Thus this finite check certifies the claimed girth for the whole cover. A larger cover can be obtained directly from Section~\ref{sec:high}. Greedily color the base incidences with seven labels, since each edge meets at most six other edges. Use the word-ball involution of depth 20 for its label as the voltage. Every nonbacktracking base walk of length at most 20 then reads a reduced word and cannot close in the lift.
+
+In a reduced partial relation, include every incidence of each selected class and attach the selected singleton classes as leaves. A cycle would use at most ten class vertices, so the resulting graph is a forest. Every touched row has degree at least two, since its two signed totals agree. Each component with an edge requires two leaves, and the only possible leaves are the at most two singletons on peg \(i\). Thus a nonempty forest consists of one path with those two singleton classes at its ends. Their colors differ and their signs are opposite. The interior classes are doubletons with alternating signs along the path. Their number is even, and zero would require the same singleton twice. Their two labels alternate. Four or more would repeat a matching label on the same sign. Exactly two remain, giving precisely the transfers above. Conversely, two intersecting edges of the different matching labels give such a transfer with their endpoint singletons.
+
+\begin{table}[htbp]\centering
+\caption{The mixture for the five-factor diagonal. The number of rows of each type is proportional to \(h_i^*\). These multiplicities are independent of the lower-bound prices \(h_i\).}\label{tab:mix}
+\smallskip
+\begin{tabular}{c@{\qquad}ccccc}
+\toprule
+Type \(i\)&0&1&2&3&4\\
+\midrule
+Matching labels \(S_i\)&\(\{1,2,3\}\)&\(\{0,2,4\}\)&\(\{3,4\}\)&\(\{1,4\}\)&\(\{0,3\}\)\\
+\(h_i^*\)&17&17&16&13&13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All nine unordered transfer pairs in Table~\ref{tab:mix} are distinct across types. Each active block consumes two pegs on each sign, so at most two blocks could contribute to a balanced relation. One transfer cannot balance. Two must transfer the same pair in opposite directions and have different singleton pegs, which the table excludes. This proves repeatability with arbitrary multiplicities. The closure calculation gives 18 directed transfers and 29 states including zero.
+
+Take \(h_i^*L\) rows of each type with \(L\) a common multiple of the two block sizes. There are \(76L\) rows. On peg \(j\) the number of colors multiplied by \(6/L\) is
+\[
+            2\sum_i h_i^*+4h_j^*+\sum_{i:\,j\in S_i} h_i^*=250
+            \qquad(0\le j\le4).
+\]
+Thus \(c_5\le76\cdot6/250=228/125\) by copying and shrinking. This proves Theorem~\ref{th:five}. For comparison, five two-matching blocks with \(S_i=\{i+1,i+2\}\) modulo five and equal row counts give the simpler bound \(15/8\) by the same transfer argument.
+
+
+\section{The saving below two}\label{sec:high}
+
+Lemma~\ref{lem:limit} supplies the diagonal limit for each fixed \(d\). We now prove the two quantitative estimates for Theorem~\ref{th:gap}. The construction uses only doubletons before deleting rows. The converse starts from any resolving board, adds a bounded number of rows, and counts how often a singleton can be reached along different sequences of doubletons.
+
+\subsection{Puncturing a graph of matchings}
+
+For integers \(d\ge2\) and \(g\ge2\), take all words of length at most \(g\) on \(d\) letters with no two consecutive letters equal, including the empty word. On this finite set define a permutation \(\sigma_p\) for each letter \(p\). Delete a final \(p\) if present, append \(p\) if the last letter differs and space remains, and otherwise fix the word. The empty word acquires \(p\). Appending and deleting are inverse operations on their common pairs, so each \(\sigma_p\) is an involution. Reading any nonempty reduced word of length at most \(g\) from the empty word ends at that word, so the corresponding product of permutations is nonidentity.
+
+Let \(\Gamma\) be the finite group these permutations generate and use its right Cayley graph with generators \(\sigma_p\). Each generator is a nonidentity involution and distinct generators have nonidentity product. The graph is therefore simple and \(d\)-regular with a perfect matching of each label. A nonbacktracking closed walk of length at most \(g\) would supply a nonempty reduced identity word, so the girth exceeds \(g\). The finite word action certifies nonidentity of the products. We take rows from the regular action on the group itself.
+
+Take \(g=2d\). Write \(2a=|\Gamma|\) and use the edges of a matching as the \(a\) colors of its peg. Delete a set of rows, called holes, at mutual distances greater than \(2d\). Every color retains an endpoint. Any partial relation after cancellation selects at most \(2d\) distinct original edges. Their support is a forest by girth. At every retained row its signed degree must vanish, so all leaves of the forest would have to be holes. A component with an edge has two leaves at distance at most \(2d\), a contradiction. The reasoning applies unchanged to arbitrary disjoint copies.
+
+A greedy choice deletes a row and removes its closed radius-\(2d\) ball from further consideration. Such a ball has size at most
+\[
+                        B_d=1+d\sum_{j=0}^{2d-1}(d-1)^j .
+\]
+At least \(\lceil2a/B_d\rceil\) rows are deleted. Thus \(2-c_d\ge2/B_d>0\). The construction is finite and fully explicit at each \(d\).
+
+There is also a finite bound \(D_d(a,\ldots,a)\le2a-\lceil2a/B_d\rceil\) for every sufficiently large \(a\) at fixed \(d\). To see this directly, take two sides of size \(a\), with \(d\) disjoint perfect matchings (for example, cyclic shifts). Among such colored graphs minimize lexicographically the counts of cycles of lengths \(3,\ldots,2d\). If the shortest cycle has length \(\ell\le2d\), choose its edge \(xy\) and a same-label edge \(x'y'\) whose two ends are farther than \(2d\) from both \(x,y\), with \(x,x'\) on the same side. Such an edge exists once \(a>2B_d\), since each vertex in the two balls rules out only its incident edge of that label. Switch these edges to \(xy',x'y\). A short new cycle cannot use just one switched edge because the old endpoints are far apart. If it uses both, its two old segments must each join a pair of old partners, since any old segment between distant ends is too long. Each segment then has length at least \(\ell-1\) by old girth, and the new cycle has length at least \(2\ell\). The chosen \(\ell\)-cycle has disappeared and no shorter cycle has appeared, contradicting minimality. The resulting graph has the required girth and the same puncturing argument applies.
+
+\begin{proposition}[Separation of holes]\label{pr:sharp}
+For \(d\ge3\), mutual distance \(2d\) can fail to preserve resolution even if the original graph has girth greater than \(4d\). Thus the strict distance condition above is sharp as a guarantee depending only on the separation of holes.
+\end{proposition}
+\begin{proof}
+Use the word construction with \(g=4d\). Take the length-\(2d\) walk whose consecutive pairs of labels, indexed by \(0\le j<d\), are
+\[
+                              j,\ (j+2)\bmod d .
+\]
+For \(d\ge3\) consecutive letters differ, both within a pair and between pairs. The walk is simple, since a repetition would give a short cycle. Its endpoints are at distance \(2d\), since a shorter path together with this one would contain a cycle of length less than \(4d\). The odd-position labels are a permutation of all pegs, as are the even-position labels. After deleting both endpoints, the odd edges and the even edges contribute one unit apiece at every interior vertex. Every peg compares different edges of the simple path. This is a genuine collision at the claimed separation.
+\end{proof}
+
+In dimension two the graph of matchings is a union of alternating even cycles. Distance greater than two between holes suffices, assuming girth greater than four. In a selected forest a path between consecutive holes along a component would need alternating signs through its interior. Three successive edges then use the same label on the same sign twice. A path of length at most two between holes is excluded by distance. For sharpness, number an alternating 12-cycle from zero and delete vertices \(0,2,6,8\). The path from \(0\) to \(2\) gives a transfer between the two labels. Reversing the signs on the path from \(6\) to \(8\) gives the opposite transfer. Together they balance. This explains the dimension restriction in Proposition~\ref{pr:sharp}.
+
+\subsection{Counting trails with a prescribed endpoint}
+
+Looking only at pairs of consecutive labels gives polynomial bounds (see Appendix~\ref{app:counts}). To obtain a factorial, one must count how many orders of distinct labels can take a singleton to one endpoint. The alternating sum along such a trail remembers the \emph{colors} on its positive and negative labels. Once their label sets are fixed, resolution forces any remaining ambiguity to be an Euler traversal of one fixed set of edges. Occasional repeated vertices cost far less than the factorial gain.
+
+Work on a repeatable board on the diagonal, with \(q\le2a\), \(\delta=2a-q\), and \(V_*=\sum_i v_i=d\delta+E\). If \(V_*=0\) then \(\delta=0\). Assume \(V_*>0\). There are at most \(V_*+3E\le4V_*\) row positions whose classes are not doubletons. A fixed ordered sequence of matching steps acts as an injective partial map on rows, by reversibility.
+
+Let \(d\ge64\), \(k=\lfloor d/32\rfloor\), \(R=\lfloor k/8\rfloor\). Choose a start uniformly among the \(V_*\) typed rows and independently choose \(k\) distinct labels uniformly in order. Let \(i\) be the type of the start. Call the resulting trail good when its word avoids \(i\), every requested matching step exists, and at most \(R\) steps arrive at a previously visited vertex.
+
+\begin{lemma}\label{lem:good}
+At least \(V_*(d)_k/2\) trails are good, where \((d)_k=d(d-1)\cdots(d-k+1)\).
+\end{lemma}
+\begin{proof}
+The probability of using \(i\) is \(k/d\). Fix a prefix of \(j\) labels. The surviving starts have distinct endpoints, so at most \(4V_*\) choices of (original start, next unused label) fail at the next step. The denominator before discarding failed starts is \(V_*(d-j)\). Summing the first-failure probabilities costs at most \(4k/(d-k+1)\).
+
+Stop counting revisits after the first missing step. Given any surviving history of \(j\) steps, at most \(j\) labels lead to an earlier vertex, by simplicity. The expected number \(r\) of revisits is at most \(k(k-1)/(2(d-k+1))\). Since \(r>R\) implies \(r>k/8\), Markov's inequality costs at most \(4(k-1)/(d-k+1)\). The three bounds sum to less than \(1/2\), using \(k\le d/32\), without conditioning the distribution of starts on survival.
+\end{proof}
+
+Write the vertices of a good trail as \(z_0,\ldots,z_k\) and its edges as \(e_1,\ldots,e_k\). Each edge has indicator \(\ind_{e_j}=\ind_{\{z_{j-1}\}}+\ind_{\{z_j\}}\). Iterating the one-step identity gives
+\begin{equation}\label{eq:telescope}
+ \ind_{\{z_k\}}=(-1)^k\ind_{\{z_0\}}+
+                    \sum_{j=1}^{k}(-1)^{k-j}\ind_{e_j}.
+\end{equation}
+This is an equality of integer vectors at all rows, including any row visited more than once.
+
+Fix the start type \(i\), the endpoint \(z_k\), and the two sets of labels on the positive and negative edge terms. If two good trails give these data, subtract~\eqref{eq:telescope}. On peg \(i\) the two start singletons now have opposite signs. Every edge label occurs once per trail and has the same prescribed sign in each expression. Moving terms across the equality and canceling identical classes thus gives a balanced relation unless the starting singleton colors and every edge color agree. Resolution excludes such a relation. Hence the data specify a start and a set of \(k\) distinct edges. Their order can still vary.
+
+\begin{lemma}[Euler multiplicity]\label{lem:euler}
+A good trail with \(r\) revisits has at most \(k^{2r+1}\) possible traversals for these data.
+\end{lemma}
+\begin{proof}
+The fixed edge set is connected, has \(k+1-r\) vertices and has at most two degree-one vertices, because an Euler trail can meet a leaf only at an end. Summing \(\deg(v)-2\) gives \(2r-2\), so
+\(\sum_v(\deg(v)-2)_+\le2r\). Traverse backwards from the fixed endpoint. A choice means a departure with at least two unused incident edges. At an ordinary vertex of degree \(h\) an arrival has consumed an edge before the first departure. The possible numbers of unused edges at departures with a choice are distinct integers in \([2,h-1]\). This gives at most \((h-2)_+\) choices there. At the initial vertex of the backwards traversal allow one extra choice for the first departure. Along every branch of the traversal tree, at most \(2r+1\) departures can branch, each in at most \(k\) ways. Suppressing forced moves gives the bound, including for a closed trail.
+\end{proof}
+
+To specify the data, choose \(i\), an endpoint, the \(k\) labels avoiding \(i\), and those on the negative edge terms of~\eqref{eq:telescope}. There are at most \(dq\binom{d-1}{k}\binom{k}{\lfloor k/2\rfloor}\) possibilities. Together with Lemmas~\ref{lem:good} and~\ref{lem:euler} this gives
+\[
+ \frac{V_*(d)_k}{2}\le
+ dq\binom{d-1}{k}\binom{k}{\lfloor k/2\rfloor} k^{2R+1}.
+\]
+Now \(d\delta\le V_*\), \(q/a\le2\), and \(\binom{d-1}{k}\le(d)_k/k!\). Substitution yields the same bound for \(\delta/a\) as on the right below. If augmentation gave \(q>2a\), then \((2a-q)/a<0\) already. Augmentation changes this ratio by at most \(C_d/a\). Letting \(a\to\infty\) at fixed \(d\) proves
+\begin{equation}\label{eq:gap}
+ 2-c_d\le
+ \frac{4 k^{2\lfloor k/8\rfloor+1}}
+ {\lfloor k/2\rfloor!\,\lceil k/2\rceil!},\qquad k=\lfloor d/32\rfloor,\quad d\ge64 .
+\end{equation}
+Using \(\log n!=n\log n-O(n)\), which follows by bounding the sum of \(\log j\) by its integrals, the logarithm of this upper bound is at most \(-\tfrac34 k\log k+O(k)\). The puncturing estimate gives \(2-c_d\ge2/B_d\), with \(\log B_d=O(d\log d)\). Since \(k=\lfloor d/32\rfloor\), the two logarithmic estimates prove Theorem~\ref{th:gap}. At \(d=2048\),~\eqref{eq:gap} gives \(2-c_d<10^{-30}\).
+
+\Needspace{12\baselineskip}
+\section{Finite values}\label{sec:finite}
+
+\begin{proposition}\label{pr:finite}
+Increasing one factor can decrease the metric dimension. In particular,
+\[
+ D_4(2,2,2,3)=3<4=D_4(2,2,2,2).
+\]
+The values on \((3,3,4,4),(3,3,4,5),(3,4,4,4),(3,4,4,5)\) are all six. Moreover
+\[
+ D_4(4,4,4,4)=7,\qquad D_4(5,5,5,5)=8,\qquad D_4(10,10,10,10)\le17.
+\]
+\end{proposition}
+
+\begin{proof}
+Table~\ref{tab:finite} gives the upper witnesses. Sum the four color indicators for each possible secret in base five and compare the number of distinct keys with the product of the orders. For example the three rows on \((2,2,2,3)\) give 24 different keys. All three last positions can have different colors on this board.
+
+For the eight equalities it remains to exclude a board with one fewer row, since shorter boards could be extended to that size. On \(q\) labeled rows a peg of order \(a\) partitions the rows into \(a\) or \(a-1\) nonempty classes. Add one empty class in the latter case. Generate each partition once by assigning consecutive rows to an existing class or to a new final class. Keep one first peg of each block-size shape, since row permutations act transitively on that shape. Keep one second peg per orbit of the first peg's stabilizer. Equal-order pegs can be sorted by shape, and equal-order final pegs can be interchanged. Two identical final partitions of equal order at least two always permit a swap of distinct colors.
+
+Encode a class by \(\sum_{j\in C}9^j\), and for distinct keys \(S\) put \(\Delta(S)=\{|x-y|:x,y\in S,\ x\ne y\}\). A column \(B\) extends an injective partial response list \(S\) precisely when \(\Delta(S)\cap\Delta(B)=\varnothing\). Indeed a common difference can be oppositely oriented to make an equal sum. A collision has this form because keys are distinct in each list. The base exceeds the maximum entry of any response, so equality as integers is exact. Prune after each peg and compare all remaining last pairs. Table~\ref{tab:exhaust} gives the full counts from \file{finite_cases.py}. Every final candidate fails the difference test.
+\end{proof}
+
+Jung~\cite{jungtable} tabulates 114 small four-factor cells with SAT/DRAT proofs, including \(D_4(4,4,4,4)=7\), \(D_4(5,5,5,5)=8\), \(D_4(3,3,4,4)=6\), and \(D_4(3,3,4,5)=6\). Proposition~\ref{pr:finite} provides independent non-SAT partition-enumeration certificates consistent with Jung's table and makes no cell-by-cell priority claim on those entries; it also records the non-monotonicity example \(D_4(2,2,2,3)=3<4=D_4(2,2,2,2)\) and our 17-row upper witness for \(H(4,10)\). For \(H(4,6)\), Abdollahi~\cite{mo} posted ten explicit landmarks on MathOverflow. Projection to \(H(3,6)\) and the theorem of J\"ager and Drewes give a lower bound of nine. An external proof submission~\cite{lts} reports an exhaustive exclusion of nine, credits an earlier computation by joce, and reports the resulting value ten. Our finite enumeration here establishes only the upper witness for that graph. For \(H(4,10)\), the analogous projection and our 17-row certificate give \(15\le D_4\le17\). Both smaller possibilities remain open here.
+
+\begin{table}[H]\centering
+\caption{Explicit resolving boards. A word gives four colors, one digit per peg. The six-color witness here and Abdollahi's previously published witness have both been checked directly.}\label{tab:finite}
+\smallskip\small
+\begin{tabular}{lrl}
+\toprule
+Orders & Rows & Queries\\
+\midrule
+\(2,2,2,2\)&4&\texttt{1000 0100 0010 0001}\\
+\(2,2,2,3\)&3&\texttt{0110 1011 1102}\\
+\(3,3,4,4\)&6&\texttt{2222 2003 1213 1113 1000 2132}\\
+\(3,3,4,5\)&6&\texttt{2010 2112 2111 1213 2230 1224}\\
+\(3,4,4,4\)&6&\texttt{1303 2022 2001 0133 0113 1020}\\
+\(3,4,4,5\)&6&\texttt{2302 1100 0200 1310 2223 1324}\\
+\(4,4,4,4\)&7&\texttt{0000 1111 2131 3213 3321 3332 3333}\\
+\(5,5,5,5\)&8&\texttt{0200 4212 2314 0013 1212 0124 3021 2031}\\
+\(6,6,6,6\)&10&\texttt{0501 0241 2223 5425 3005 3512 5333 1231 0310 3351}\\
+\(10,10,10,10\)&17&\texttt{2468 0084 8001 7867 6850 1656 6459 8975 3497}\\
+&&\texttt{4193 4752 8614 0841 5866 2635 2592 0273}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{Partition exclusions. The columns count admissible first-two-peg orbit representatives, compatible third pegs over those representatives, and final tests after the last-peg interchange when available.}\label{tab:exhaust}
+\smallskip\small
+\begin{tabular}{lrrrr}
+\toprule
+Orders & Excluded \(q\)& Second representatives & Thirds & Final tests\\
+\midrule
+\(2,2,2,3\)&2&1&0&0\\
+\(2,2,2,2\)&3&2&2&1\\
+\(3,3,4,4\)&5&23&467&4,571\\
+\(3,3,4,5\)&5&23&467&1,248\\
+\(3,4,4,4\)&5&26&90&264\\
+\(3,4,4,5\)&5&26&90&5\\
+\(4,4,4,4\)&6&48&1,172&20,284\\
+\(5,5,5,5\)&7&61&211&7,447\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three-factor formulas give proper-subproduct maxima of five on \((3,3,4,4)\) and \((3,3,4,5)\), and six on \((3,4,4,4)\) and \((3,4,4,5)\). Thus the four equal answers in Proposition~\ref{pr:finite} include both strict separation and equality. The finite diagonal witnesses have a different feature. The five-color witness has a row singleton on two pegs, the six-color witness has two rows singleton on none, and every row of the ten-color witness is singleton on exactly one peg. Each board misses a color on at least one peg. Two copies would miss two colors there and fail to resolve.
+
+\section{Further questions}
+
+The uniform constants in~\eqref{eq:error} come from augmenting and rounding. Neither argument determines the additive correction even on the four-factor diagonal. A first finite question is whether the corrections on the 19 residue classes eventually stabilize. It would also be interesting to determine which center and singleton patterns can occupy a positive fraction of the rows when \(q/a\to32/19\).
+
+The interval for \(c_5\) has width \(438/8875\). The pricing proof records ownership at one row, whereas the four-factor bound also uses a path through two linked centers. Determining whether comparable paths improve the five-factor prices could distinguish a loss in the lower bound from a loss in the construction. In high dimension~\eqref{eq:gap} determines the order of \(\log(1/(2-c_d))\). Whether its ratio to \(d\log d\) has a limit, and the value of such a limit, remain open.
+
+\appendix
+\section{Incidence counts before and after augmentation}\label{app:counts}
+
+Here are elementary estimates that help locate where the sharper four-factor and high-dimensional obstructions enter. On any resolving board, let \(m_i\in\{0,1\}\) count the unused colors on peg \(i\), let \(x_i\) count its singletons, let \(n=\sum_i a_i\), and let \(t_r\) count rows singleton on exactly \(r\) pegs. Counting entries as in~\eqref{eq:count} gives
+\[
+ 2a_i=q+2m_i+x_i-e_i,\quad
+ (d+1)q=2n-2\sum_i m_i-\sum_{r\ge2}(r-1)t_r+E+t_0.
+\]
+Join each multiply-singleton row to its singleton pegs, and add one vertex adjacent to all pegs with a missing color. A simple cycle would let each peg choose its preceding and following objects as different classes on opposite signs, using the empty class for the extra vertex. The indicators would cancel, so the graph is a forest. Counting forest edges gives \(\sum_i m_i+\sum_{r\ge2}(r-1)t_r\le d\). With no missing colors the isolated extra vertex improves the bound to \(d-1\). In particular \((d+1)q\ge2n-2d+1\) for a nonempty board and \(d\ge3\). Equality at the weaker integer bound \(2n-2d\) would require every peg to miss a color, every row to have one singleton, and every other class to be a pair. In this case a disjoint-mask identity can be balanced with the empty colors on the missing sides. An edge between different types splits into singletons, so all pair partners have the same type. At any row take two nonsingleton labels. Equal partners give coincident classes. Distinct partners give a two-edge path whose edge difference equals a difference of singletons of the same type. Filling the missing sides on its two edge labels gives a collision in either case.
+
+For example, a hypothetical resolving board on \(H(4,10)\) with 15 rows would have \(E+t_0\le\sum_i m_i-1\le3\). Indeed, the counting identity gives \(E+t_0=2\sum_i m_i+\sum_{r\ge2}(r-1)t_r-5\), and the forest bound controls the second sum. Thus only three units in total are available for excess class size and rows without a singleton.
+
+On a repeatable diagonal board with \(\delta=2a-q\ge0\), put \(k_i=\max_z|N_i(z)|\). Lemma~\ref{lem:local} gives \(\sum_i\binom{k_i}{2}\le\binom d2\). For \(2\le K\le d-1\) at least \(J=\max(0,d-\lfloor\binom d2/\binom{K+1}2\rfloor)\) types have \(k_i\le K\). Each has at least \(\delta\) rows, each missing at least \(d-1-K\) internal labels. At a center a triangle of arrows supplies at most three positions. In a star at most \(K\) arrows enter a counted center type and at most one leaves the common index; if the common index is uncounted only its outgoing arrow contributes. Large classes account for at most \(3E\). Therefore
+\[
+ (d-1-K)J\delta\le(K+1)t+3E,\qquad
+ q\ge\left(d+\frac{(d-1-K)J}{K+1}\right)\delta .
+\]
+For \(d\ge36\) take \(K=\lceil2\sqrt d\rceil\). The inequalities \(J\ge3d/4,\ d-1-K\ge d/2,\ K+1\le3\sqrt d\) give \(2-c_d\le16d^{-3/2}\). At \(d=5\), three edge-disjoint triangles in \(K_5\) would leave a single edge even though removing triangles preserves the parity of every degree. Thus at least three types have \(k_i\le2\). Using those three types gives \(q\ge7\delta\), or \(c_5\ge7/4\). Longer paths and nonuniform prices, respectively, sharpen these two bounds in Theorems~\ref{th:gap} and~\ref{th:five}.
+
+
+\clearpage
+\subsection*{A direct count on the four-factor diagonal}
+
+The coefficient \(32/19\) can also be recovered without the integer prices. For type \(i\), each loss in its tournament forbids the complementary pair of labels among its three nonsingleton pegs. Let \(\tau_i\) be the minimum number of labels meeting all these forbidden pairs. Zero, one, two or three losses give \(\tau_i=0,1,1,2\), respectively. Thus at least \(\tau_i\) positions on a type-\(i\) row are noninternal. Count only types with \(\tau_i>0\). At most three of their spokes meet any center, since four distinct tails would make a star whose common type owns three incoming labels and has \(\tau_i=0\). Therefore
+\[
+                  3(t+E)\ge\sum_i\tau_i v_i .
+\]
+In the transitive and both source-free tournaments, \(\sum_i\tau_i\ge4\), giving \(3(t+E)\ge4\delta\) on the diagonal whenever \(\delta=2a-q\ge0\).
+
+For the remaining tournament write \(c_1=2,c_2=3,c_3=1\) and let \(b_i\) be the other peripheral index besides \(i,c_i\). With the cyclic owners in Section~\ref{sec:facets}, the forbidden pairs at peripheral type \(i\) are \(\{b_i,c_i\}\) and \(\{0,b_i\}\). Put \(H=v_1+v_2+v_3\). Among these rows let \(n_b\) count the internal \(b_i\)-positions, and \(h_c,h_0\) the noninternal \(c_i\)- and \(0\)-positions. Let \(R_b,R_c,R_0\) count the respective large-class incidences. Every internal \(b_i\)-position forces both other positions noninternal.
+
+At \(z\in T\) let \(P_z,L_z\) count its spokes to peripheral type \(i\) with label \(b_i,c_i\), respectively, over the three \(i\). Among its \(P_z\) spokes let \(A_z\) be the set of types whose spoke has positive grade and \(B_z\subseteq A_z\) the types of grade two. Write \(P_*=\sum P_z,\ J_*=\sum(|A_z|+|B_z|)\). A spoke failing the first grade test uses a noninternal \(c_i\)-position outside the \(n_b\) rows. A spoke passing the first but failing the second uses a noninternal \(0\)-position on the \(c_i\)-partner, again outside those rows. Each partner map is injective on its type. Hence
+\[
+ \begin{split}
+ H&= n_b+P_*+R_b,\qquad
+ 2P_*-J_*\le2(h_c-n_b)+(h_0-n_b),\\
+ 4H&\le 2P_*+J_*+2h_c+2h_0+4R_b .
+ \end{split}
+\]
+To obtain the last line, substitute the bound on \(2P_*-J_*\) and use \(n_b\le h_0\).
+
+If \(z,z'\) form a \(0\)-edge, \(i\in B_z\) precludes \(c_i\in A_{z'}\) by~\eqref{eq:cross}. Thus \(|B_z|+|A_{z'}|\le3\) in both directions. The spoke contribution of \(z\) to the last line is
+\[
+ W_z=2(P_z+L_z)+|A_z|+|B_z|
+          +2\ind_{\{\text{\(0\)-partner of \(z\) is peripheral}\}} .
+\]
+Since \(P_z+L_z\le3\), paired centers contribute at most 18 together. If the \(0\)-partner has type \(i>0\), every counted peer arrow must meet \(i\). At most one enters \(i\), and it must have label \(c_i\) because the incoming \(0\) excludes \(b_i\). At most one has tail \(i\). Hence \(P_z+L_z\le2,\ P_z\le1\), giving \(W_z\le8\). A \(0\)-partner in \(V_0\) is impossible. If the \(0\)-class is large, distribute the bound \(W_z\le12\) as nine units at the row and three at its large-class incidence. All remaining large-class charges are \(4R_b+2R_c+2R_0\). Each peripheral large-class incidence costs at most four units and each source incidence at most three. With \(E'=e_1+e_2+e_3\) we get
+\[
+ 4H\le9t+9e_0+12E',\qquad
+             4(\delta_1+\delta_2+\delta_3)\le9(t+E)-E' .
+\]
+On the diagonal this again gives \(4\delta\le3(t+E)\). Since \(t+E=5q-8a\), we obtain \(19q\ge32a\) on the repeatable board. The six central rows of \(2U+V\) spend the three extra units on incidences of its two source triples. This accounts for the denominator in the diagonal construction.
+
+\clearpage
+\section{Finite certificate data}\label{app:data}
+
+\begingroup
+\setlength{\intextsep}{5pt}
+\setlength{\abovecaptionskip}{4pt}
+
+
+\begin{table}[H]\centering
+\caption{Incidence voltages in \(\mathrm{SL}_2(\F_{1009})\), with matrix entries in row order. Each class word gives the row order for its two or three voltages.}\label{tab:matrices}
+\smallskip\small
+\begin{tabular}{ll@{\quad}lll}
+\toprule
+Partition & Class & First row & Second row & Third row\\
+\midrule
+Matching 1 & \texttt{01} & $(542,142,230,427)$ & $(931,545,440,483)$ & \\
+ & \texttt{23} & $(815,271,845,796)$ & $(644,858,215,100)$ & \\
+ & \texttt{45} & $(629,174,942,421)$ & $(572,505,710,805)$ & \\
+\addlinespace[2pt]
+Matching 2 & \texttt{12} & $(303,78,519,410)$ & $(9,822,769,166)$ & \\
+ & \texttt{34} & $(919,848,179,522)$ & $(241,78,740,273)$ & \\
+ & \texttt{50} & $(324,286,848,870)$ & $(57,976,933,876)$ & \\
+\addlinespace[2pt]
+Triples 1 & \texttt{024} & $(18,227,758,198)$ & $(438,790,750,65)$ & $(625,8,703,9)$\\
+ & \texttt{135} & $(275,310,685,996)$ & $(883,827,232,231)$ & $(480,913,963,108)$\\
+\addlinespace[2pt]
+Triples 2 & \texttt{012} & $(384,662,725,748)$ & $(894,487,908,261)$ & $(575,76,602,971)$\\
+ & \texttt{345} & $(575,454,306,110)$ & $(26,205,885,303)$ & $(904,526,697,996)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering
+\caption{The 31 exceptional price vectors, all with \(b=40\). The digits give the owners of the label pairs in lexicographic order. Columns list \((h_i)_{i=0}^4\) and the four \(w_{ip}\) for each \(i\), by increasing \(p\ne i\).}\label{tab:fiveprices}
+\smallskip
+\begingroup\footnotesize\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Owner & \(h\) & \(w_0\) & \(w_1\) & \(w_2\) & \(w_3\) & \(w_4\)\\
+\midrule
+2111000031 & 5,2,36,28,44 & 0,5,0,5 & 0,2,2,0 & 15,3,18,18 & 14,14,7,7 & 15,14,15,15\\
+2111002031 & 5,5,30,30,45 & 0,5,0,5 & 0,5,0,5 & 15,0,15,15 & 15,15,5,10 & 15,15,15,15\\
+2111003001 & 11,8,32,14,50 & 11,0,0,11 & 0,8,0,8 & 12,4,16,16 & 7,7,7,0 & 17,16,17,17\\
+2111003010 & 11,8,34,12,50 & 11,0,0,11 & 0,0,8,8 & 12,5,17,17 & 6,6,6,0 & 17,16,17,17\\
+2111003011 & 8,8,22,29,48 & 0,8,0,8 & 0,8,8,0 & 11,0,11,11 & 16,16,13,0 & 16,16,16,16\\
+2111003012 & 8,8,17,34,48 & 0,7,1,8 & 0,8,8,0 & 3,14,17,0 & 16,15,18,3 & 16,16,16,16\\
+\addlinespace[2pt]
+2111003031 & 8,8,32,19,48 & 0,8,0,8 & 0,8,0,8 & 16,0,16,16 & 11,8,8,3 & 16,16,16,16\\
+2111043111 & 44,0,11,32,28 & 6,16,22,22 & 0,0,0,0 & 1,5,5,6 & 16,13,16,3 & 14,13,14,1\\
+2111300010 & 8,11,32,14,50 & 8,8,0,0 & 0,0,11,11 & 16,0,16,16 & 7,0,7,7 & 16,17,17,17\\
+2111300100 & 8,8,29,22,48 & 0,8,8,0 & 0,8,0,8 & 16,0,13,16 & 11,3,8,11 & 16,16,16,16\\
+2111300110 & 8,8,22,32,45 & 8,8,0,0 & 0,0,8,8 & 11,0,11,11 & 16,3,13,16 & 16,16,13,16\\
+2111300130 & 8,9,20,30,48 & 0,8,0,8 & 0,0,9,9 & 0,10,10,10 & 16,15,1,14 & 16,16,16,16\\
+\addlinespace[2pt]
+2111300410 & 3,6,46,31,29 & 0,3,3,0 & 0,2,6,4 & 8,15,23,23 & 14,15,2,17 & 14,15,0,15\\
+2111303031 & 22,8,29,8,48 & 11,11,0,11 & 0,8,0,8 & 0,16,16,13 & 8,8,0,0 & 16,16,16,16\\
+2111303130 & 28,10,20,9,48 & 14,14,0,14 & 0,10,0,10 & 1,9,10,10 & 9,9,0,0 & 16,16,16,16\\
+2111303132 & 38,8,17,5,47 & 16,19,3,19 & 0,8,0,8 & 1,16,15,2 & 5,5,0,0 & 16,16,16,15\\
+2111303431 & 38,17,18,6,36 & 19,19,0,19 & 0,17,14,3 & 0,15,15,3 & 6,6,0,0 & 18,18,3,15\\
+2111323031 & 32,8,19,8,48 & 16,13,3,16 & 0,8,8,0 & 8,0,11,11 & 8,0,8,0 & 16,16,16,16\\
+\addlinespace[2pt]
+2111323130 & 30,8,16,11,50 & 15,15,3,12 & 0,0,8,8 & 8,0,8,8 & 11,0,11,0 & 17,16,17,17\\
+2111323431 & 50,8,22,11,24 & 16,17,17,17 & 0,8,0,8 & 11,0,11,11 & 11,0,11,0 & 12,12,0,12\\
+2111340111 & 40,0,20,30,25 & 5,20,20,15 & 0,0,0,0 & 5,10,5,15 & 15,0,15,15 & 5,13,20,7\\
+2111343031 & 29,5,30,5,46 & 15,0,15,14 & 0,5,3,2 & 0,15,15,15 & 5,5,0,0 & 23,15,23,8\\
+2111343130 & 23,5,29,15,43 & 15,8,8,7 & 0,5,0,5 & 5,12,17,12 & 15,15,0,0 & 20,5,23,18\\
+2111343132 & 45,5,20,5,40 & 15,15,15,15 & 0,0,5,5 & 5,15,15,5 & 5,0,5,0 & 20,15,20,5\\
+\addlinespace[2pt]
+2111343431 & 45,8,32,8,22 & 16,13,16,16 & 0,8,0,8 & 0,16,16,16 & 8,0,8,0 & 11,11,11,0\\
+2112002031 & 6,14,14,30,51 & 6,0,0,6 & 7,7,7,7 & 0,14,14,0 & 15,15,15,0 & 15,18,18,18\\
+2112042130 & 15,14,14,36,36 & 7,8,14,1 & 0,0,14,14 & 14,0,14,0 & 18,18,10,8 & 18,18,18,0\\
+2112300130 & 8,8,32,19,48 & 8,8,0,0 & 0,0,8,8 & 0,16,16,16 & 11,8,3,8 & 16,16,16,16\\
+2112302100 & 20,5,5,40,45 & 15,15,5,5 & 0,0,5,5 & 0,5,5,0 & 20,5,15,20 & 15,15,15,15\\
+2112342000 & 5,40,20,20,30 & 5,0,0,5 & 0,20,20,20 & 10,5,20,5 & 15,0,15,5 & 15,15,15,0\\
+2112342100 & 29,15,5,43,23 & 17,12,12,5 & 15,0,0,15 & 0,4,5,1 & 23,8,15,20 & 8,15,15,0\\
+\bottomrule
+\end{tabular}\endgroup
+\end{table}
+
+\endgroup
+\Needspace{10\baselineskip}
+\subsection*{Scope of the verification}
+
+The accompanying Python programs exhaust the finite profiles in~\eqref{eq:typed}, the mask closures, the rational cone intersections and the cases in Tables~\ref{tab:exhaust}--\ref{tab:fiveprices}. For the cover they check the entire radius-ten ball at each base row, as required by the translation argument. The two-copy diagonal calculation splits the \(38^4\) secrets according to which pegs use the first copy. Within each allocation the response sets on the copies form a Cartesian product. For different allocations the program checks that the sets are disjoint in at least one component. The high-dimensional program tests word involutions, finite puncturings,~\eqref{eq:telescope} and examples of Euler multiplicities. The proofs of copying, puncturing, the trail count, the uniform error and the limiting statements are analytic. Running \file{python3 verify/verify_all.py} from the repository root reproduces the finite certificates.
+
+\subsection*{Author contributions and use of AI}
+
+Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}\small
+\bibitem{mo}
+A. Abdollahi, \emph{Dimension metric of the Hamming graph \(H(4,6)\)}, MathOverflow question 514640 (25 August 2026), ten-landmark witness in the author's comment of 26 August.
+\href{https://mathoverflow.net/questions/514640}{MathOverflow 514640}.
+
+\bibitem{caceres}
+J. C\'aceres, C. Hernando, M. Mora, I. M. Pelayo, M. L. Puertas, C. Seara, and D. R. Wood,
+On the metric dimension of Cartesian products of graphs,
+\emph{SIAM J. Discrete Math.} \textbf{21} (2007), no.~2, 423--441.
+\href{https://doi.org/10.1137/050641867}{doi:10.1137/050641867}.
+
+\bibitem{gj}
+V. Gledel and G. J\"ager, \emph{On the metric dimension of \(K_a\times K_b\times K_c\)}, preprint (2024).
+\href{https://arxiv.org/abs/2408.17229v1}{arXiv:2408.17229v1}.
+
+\bibitem{gjf}
+V. Gledel and G. J\"ager, Determining the metric dimension of \(K_a\times K_b\times K_c\) by static black-peg Mastermind, in \emph{Fundamentals of Computation Theory, FCT 2025}, A. Je\.z and J. Otop (eds.), Lecture Notes in Computer Science \textbf{16106}, Springer, Cham, 2026, 194--207.
+\href{https://doi.org/10.1007/978-3-032-04700-7_15}{doi:10.1007/978-3-032-04700-7\_15}.
+
+\bibitem{jd}
+G. J\"ager and F. Drewes, The metric dimension of \(\mathbb Z_n\times\mathbb Z_n\times\mathbb Z_n\) is \(\lfloor3n/2\rfloor\),
+\emph{Theoret. Comput. Sci.} \textbf{806} (2020), 344--362.
+\href{https://doi.org/10.1016/j.tcs.2019.05.042}{doi:10.1016/j.tcs.2019.05.042}.
+
+\bibitem{jungodd}
+H. C. Jung, \emph{The odd-sum case of the Gledel--J\"ager conjecture on the metric dimension of \(K_a\square K_b\square K_c\), with four further even-sum values}, preprint, Zenodo, 26 November 2026.
+\href{https://doi.org/10.5281/zenodo.24553339}{doi:10.5281/zenodo.24553339}.
+
+\bibitem{jungtable}
+H. C. Jung, \emph{The metric dimension of \(K_a\square K_b\square K_c\square K_d\): a table of 114 cells and three regimes},
+preprint, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.24942310}{doi:10.5281/zenodo.24942310};
+companion DRAT archive \href{https://doi.org/10.5281/zenodo.24581192}{doi:10.5281/zenodo.24581192}.
+
+\bibitem{lts}
+PIPA12344, Proof submission for the metric dimension of \(H(4,6)\), \emph{Left to Solve}, 2 December 2026, pull request 181828, reduction \texttt{mo-514640.R2} and three subsidiary proofs.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/181828}{Pull request and proof attribution}.
+
+\bibitem{wp}
+P. Wu and Q. Peng, \emph{The even-sum case of the Gledel--J\"ager conjecture on the metric dimension of Cartesian products of three complete graphs}, Hexagon preprint, 30 November 2026.
+\href{https://hexagonmath.org/2611.01415v1}{hexagon:2611.01415v1}.
+\end{thebibliography}
+\end{document}
+

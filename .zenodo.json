@@ -1,0 +1,30 @@
+{
+  "title": "The metric dimension of Hamming graphs with growing alphabets",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "For a Cartesian product of four complete graphs, an explicit piecewise-linear function gives the metric dimension within an absolute additive error for all positive factor orders. The function is nonconvex and has diagonal coefficient 32/19. The equality locus with the proper-subproduct term and an exact dominant-factor regime are determined. For d equal factors the limiting coefficient c_d exists, is strictly less than two, and satisfies log(1/(2-c_d)) = Theta(d log d) as d grows. In dimension five, integer pricing and a repeatable construction give 126/71 <= c_5 <= 228/125. Finite examples include a decrease in metric dimension after increasing one factor order.",
+  "keywords": [
+    "metric dimension",
+    "Cartesian product",
+    "Hamming graph",
+    "resolving set",
+    "static black-peg Mastermind",
+    "MSC 2020 05C12",
+    "MSC 2020 05C76"
+  ]
+}
