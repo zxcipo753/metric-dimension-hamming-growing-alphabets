@@ -10,7 +10,11 @@ from math import prod
 
 
 def disjoint_union(blocks):
-    """Each row block gets fresh colors on each peg, by first occurrence."""
+    """Each row block gets fresh colors on each peg, by first occurrence.
+
+    Precondition: every color in each block's intended alphabet appears in at
+    least one row (full-palette blocks with no unused colors).
+    """
     totals = [0] * len(blocks[0][0])
     rows = []
     for block in blocks:
@@ -108,7 +112,11 @@ def verify(rows, dims, repeatable=False):
 
 
 def partial_masks(block):
-    """Cancel equal colors, including when a peg occurs on both sides."""
+    """Cancel equal colors, including when a peg occurs on both sides.
+
+    Precondition: every color in each peg's alphabet is realized in `block`
+    (no unused colors, as holds for all repeatable building blocks here).
+    """
     rows, sizes = disjoint_union([block])
     weights = columns(rows, sizes)
     buckets = defaultdict(list)

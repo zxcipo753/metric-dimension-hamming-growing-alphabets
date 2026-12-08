@@ -215,6 +215,8 @@ def run():
         factor = Fraction(15, 2) if block is V else Fraction(3)
         assert all(factor * x >= y for x, y in zip(u_dims, disjoint_union([block])[1]))
         assert factor * len(U) - len(block) == 6
+    # Finite integer cross-checks of the analytic slice formulas (Corollary 1.1)
+    # and proper-subproduct equality locus (Corollary 6.1) proved in Section 6.
     for A in range(1, 31):
         for s in range(A + 1):
             three = (
