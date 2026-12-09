@@ -293,6 +293,66 @@
       ]
     ],
     "disjoint_mask_pairs": 40,
+    "dominant_prefix": {
+      "orders": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          4,
+          4,
+          4
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          5,
+          5
+        ],
+        [
+          5,
+          5,
+          5
+        ],
+        [
+          3,
+          4,
+          7
+        ]
+      ],
+      "sample_old_block_differences_separated": 8
+    },
     "explicit_obstructions": 3,
     "guard_response_counts": [
       50625,

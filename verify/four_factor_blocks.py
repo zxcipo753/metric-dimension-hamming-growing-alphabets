@@ -88,6 +88,73 @@ def dominant(prefix, original, others, A):
     return [r + (j,) for j, r in enumerate(rows)]
 
 
+def dominant_prefix(orders):
+    """Construct the 2v rows on the first three pegs in Proposition 6.2."""
+    s, u, v = orders
+    if not 1 <= s <= u <= v:
+        raise ValueError("the three orders must be positive and nondecreasing")
+    if v == 1:
+        return [(0, 0, 0)] * 2
+
+    w = v - v % 2
+    old_sizes = [min(order, w) for order in orders]
+    # Each column partitions the four rows into the two edges of its matching.
+    sides = ((0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0))
+    rows = []
+    for first_color in range(0, w, 2):
+        for row in sides:
+            rows.append(tuple((first_color + side) % n for side, n in zip(row, old_sizes)))
+    if v % 2:
+        for new_pegs in ((0, 1), (0, 2)):
+            rows.append(tuple(w if order == v and p in new_pegs else 0
+                              for p, order in enumerate(orders)))
+    return rows
+
+
+def check_dominant_prefix():
+    """Check the block structure and odd-order repairs without enumerating secrets."""
+    cases = ((1, 1, 1), (1, 1, 2), (1, 2, 3), (2, 3, 3), (3, 3, 3),
+             (2, 3, 4), (4, 4, 4), (3, 4, 5), (3, 5, 5), (5, 5, 5), (3, 4, 7))
+    matchings = (((0, 1), (2, 3)), ((0, 2), (1, 3)), ((0, 3), (1, 2)))
+    new_indicators = ((1, 1), (1, 0), (0, 1))
+    repaired = 0
+    for orders in cases:
+        v = orders[-1]
+        rows = dominant_prefix(orders)
+        assert len(rows) == 2 * v and all(len(row) == 3 for row in rows)
+        assert all(0 <= c < n for row in rows for c, n in zip(row, orders))
+        if v == 1:
+            continue
+
+        w = v - v % 2
+        blocks, tail = rows[:2 * w], rows[2 * w:]
+        contrasts = {}
+        for p, order in enumerate(orders):
+            assert {row[p] for row in blocks} == set(range(min(order, w)))
+            (i, j), (k, l) = matchings[p]
+            for start in range(0, len(blocks), 4):
+                colors = [row[p] for row in blocks[start:start + 4]]
+                assert colors[i] == colors[j] and colors[k] == colors[l]
+                assert (colors[i] != colors[k]) == (order > 1)
+            if order > w:
+                assert tuple(row[p] == w for row in tail) == new_indicators[p]
+                contrasts[p] = {
+                    tuple((row[p] == w) - (row[p] == old) for row in tail)
+                    for old in range(w)
+                }
+        for p, q in combinations(contrasts, 2):
+            assert contrasts[p].isdisjoint(contrasts[q])
+            # Old edges through row zero meet there: swapping them against the
+            # two new colors leaves e_r-e_t on the blocks, but survives on the tail.
+            old_p, old_q = blocks[0][p], blocks[0][q]
+            diff = [(row[p] == old_p) - (row[p] == w)
+                    + (row[q] == w) - (row[q] == old_q) for row in rows]
+            assert sorted(x for x in diff[:2 * w] if x) == [-1, 1]
+            assert any(diff[2 * w:])
+            repaired += 1
+    return {"orders": cases, "sample_old_block_differences_separated": repaired}
+
+
 def doubled_count(rows, dims):
     """Each allocation of pegs to the first copy gives a Cartesian product of response sets."""
     cols = columns(rows, dims)
@@ -175,13 +242,19 @@ def run():
         "unions_of_blocks": union_checks,
         "alternative_boards": alternative_counts,
         "guard_response_counts": guard_checks,
+        "dominant_prefix": check_dominant_prefix(),
         "explicit_obstructions": len(collisions),
     }
 
 
 if __name__ == "__main__":
+    import argparse
     from pprint import pprint
 
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled.")
-    pprint(run())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dominant-only", action="store_true",
+                        help="check only the 2v-row construction in Proposition 6.2")
+    args = parser.parse_args()
+    pprint(check_dominant_prefix() if args.dominant_only else run())
