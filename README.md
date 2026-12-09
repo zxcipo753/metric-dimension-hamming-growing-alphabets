@@ -4,7 +4,9 @@ Qian Peng and Peiwei Wu · December 9, 2026
 Correspondence to Qian Peng at qianpeng@student.unimelb.edu.au.  
 [Qian Peng's ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu's ORCID](https://orcid.org/0009-0008-3096-1669)
 
-Version 1.1.0 · [Read the manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Verification results](verify/verification_summary.json)
+Cite this version as Qian Peng and Peiwei Wu, *The metric dimension of Hamming graphs with growing alphabets*, v1.1.0 (2026). [Zenodo DOI 10.5281/zenodo.24989924](https://doi.org/10.5281/zenodo.24989924).
+
+[Read the manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Verification results](verify/verification_summary.json)
 
 The metric dimension of a Cartesian product of cliques is the fewest landmarks whose distances distinguish all vertices. The paper determines its four-factor leading term for every ordered vector of alphabet sizes. The signed error satisfies $-11\le D_4-\Phi_4<16$ for every choice of positive orders. The leading function is nonconvex and equals $32a/19$ on the diagonal. For ordered sizes $s\le u\le v\le A$, the dimension is exactly $A-1$ whenever $A\ge 2v+1$. The example $D_4(3,3,3,6)=6$ shows that the uniform threshold cannot be lowered to $2v$. The paper characterizes equality with the leading term of the largest proper subproduct. On the slice $(b,b,b,A)$ with $2\le b\le A<2b$, the four-factor dimension strictly exceeds the largest proper-subproduct dimension whenever $2b-A\ge59$.
 

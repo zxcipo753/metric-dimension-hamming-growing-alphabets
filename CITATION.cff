@@ -24,6 +24,7 @@ preferred-citation:
   title: "The metric dimension of Hamming graphs with growing alphabets"
   authors: *authors
   version: "1.1.0"
+  doi: "10.5281/zenodo.24989924"
   year: 2026
   date-published: "2026-12-09"
   url: "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/blob/v1.1.0/paper.pdf"

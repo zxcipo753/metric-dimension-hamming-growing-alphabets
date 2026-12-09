@@ -17,7 +17,7 @@
       "affiliations": []
     }
   ],
-  "description": "For a Cartesian product of four complete graphs, an explicit piecewise linear function gives the metric dimension with signed error at least −11 and strictly less than 16 for all positive factor orders. The function is nonconvex and has diagonal coefficient 32/19. We characterize equality with the leading term of the largest proper subproduct. If v and A are the two largest orders, the dimension equals A−1 whenever A ≥ 2v+1. The value at (3,3,3,6) shows that the uniform threshold is sharp. On (b,b,b,A), with 2 ≤ b ≤ A &lt; 2b, the dimension strictly exceeds that of every proper subproduct whenever 2b−A ≥ 59. For d equal factors the limiting coefficient c_d exists, is strictly less than two, and satisfies log(1/(2−c_d)) = Θ(d log d) as d grows. In dimension five the bounds are 126/71 ≤ c_5 ≤ 228/125.",
+  "description": "<p>For a Cartesian product of four complete graphs, an explicit piecewise linear function gives the metric dimension with signed error at least −11 and strictly less than 16 for all positive factor orders. The function is nonconvex and has diagonal coefficient 32/19. We characterize equality with the leading term of the largest proper subproduct. If v and A are the two largest orders, the dimension equals A−1 whenever A ≥ 2v+1. The value at (3,3,3,6) shows that the uniform threshold is sharp. On (b,b,b,A), with 2 ≤ b ≤ A &lt; 2b, the dimension strictly exceeds that of every proper subproduct whenever 2b−A ≥ 59. For d equal factors the limiting coefficient c_d exists, is strictly less than two, and satisfies log(1/(2−c_d)) = Θ(d log d) as d grows. In dimension five the bounds are 126/71 ≤ c_5 ≤ 228/125.</p><p>Version 1.1.0 replaces the earlier guard construction with a prefix of 2v rows and gives a direct proof that five landmarks fail on (3,3,3,6). It tightens the uniform error bound and justifies the comparison of the four three-factor projections.</p>",
   "keywords": [
     "metric dimension",
     "Cartesian product",
@@ -34,5 +34,6 @@
       "scheme": "url",
       "resource_type": "software"
     }
-  ]
+  ],
+  "license": "cc-by-4.0"
 }
