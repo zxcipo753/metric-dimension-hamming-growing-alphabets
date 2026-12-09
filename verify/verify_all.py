@@ -16,6 +16,7 @@ MODULES = (
     "five_factor_lower",
     "five_factor_upper",
     "finite_cases",
+    "verify_v120_upgrades",
 )
 
 

@@ -3,7 +3,8 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-09",
-  "version": "1.1.0",
+  "publisher": "Zenodo",
+  "version": "1.2.0",
   "language": "eng",
   "creators": [
     {
@@ -17,7 +18,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For a Cartesian product of four complete graphs, an explicit piecewise linear function gives the metric dimension with signed error at least −11 and strictly less than 16 for all positive factor orders. The function is nonconvex and has diagonal coefficient 32/19. We characterize equality with the leading term of the largest proper subproduct. If v and A are the two largest orders, the dimension equals A−1 whenever A ≥ 2v+1. The value at (3,3,3,6) shows that the uniform threshold is sharp. On (b,b,b,A), with 2 ≤ b ≤ A &lt; 2b, the dimension strictly exceeds that of every proper subproduct whenever 2b−A ≥ 59. For d equal factors the limiting coefficient c_d exists, is strictly less than two, and satisfies log(1/(2−c_d)) = Θ(d log d) as d grows. In dimension five the bounds are 126/71 ≤ c_5 ≤ 228/125.</p><p>Version 1.1.0 replaces the earlier guard construction with a prefix of 2v rows and gives a direct proof that five landmarks fail on (3,3,3,6). It tightens the uniform error bound and justifies the comparison of the four three-factor projections.</p>",
+  "description": "<p>For a Cartesian product of four complete graphs of any positive orders, the metric dimension differs from an explicit nonconvex piecewise linear function by a signed error in [−40/13, 383/64]. The paper characterizes equality with the leading term of the largest proper subproduct. For the two largest orders v ≤ A, the dimension equals A−1 whenever A ≥ 2v+1, and this uniform threshold is sharp. On (b,b,b,A) with b ≤ A &lt; 2b, the dimension strictly exceeds ⌊(A+2b)/2⌋ if 2b−A = 15 or 2b−A ≥ 17.</p><p>For all four equal orders a ≥ 1, the difference from 32a/19 lies in [−151/57, 20/19]. At most ⌈32a/19⌉ landmarks suffice on eighteen of the nineteen residue classes, namely a ≢ 16 modulo 19. Explicit compatible boards give dim H(4,11) ≤ 19 and dim H(4,12) ≤ 21.</p><p>For d equal factors the limiting ratio c<sub>d</sub> of dimension to alphabet size exists and is strictly below two. As d grows, log(1/(2−c<sub>d</sub>)) = Θ(d log d). For five factors, 126/71 ≤ c<sub>5</sub> ≤ 228/125.</p>",
   "keywords": [
     "metric dimension",
     "Cartesian product",
@@ -29,7 +30,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v1.1.0/verify",
+      "identifier": "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v1.2.0/verify",
       "relation": "isSupplementedBy",
       "scheme": "url",
       "resource_type": "software"

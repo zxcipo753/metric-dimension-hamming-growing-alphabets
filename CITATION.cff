@@ -2,9 +2,13 @@ cff-version: 1.2.0
 message: "Please cite the accompanying manuscript."
 type: software
 title: "The metric dimension of Hamming graphs with growing alphabets"
-version: "1.1.0"
+version: "1.2.0"
 repository-code: "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets"
-url: "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v1.1.0"
+url: "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v1.2.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24979216"
+    description: "Concept DOI for all versions."
 date-released: "2026-12-09"
 authors: &authors
   - family-names: Peng
@@ -23,11 +27,11 @@ preferred-citation:
   type: unpublished
   title: "The metric dimension of Hamming graphs with growing alphabets"
   authors: *authors
-  version: "1.1.0"
-  doi: "10.5281/zenodo.24989924"
+  version: "1.2.0"
+  doi: "10.5281/zenodo.24979216"
   year: 2026
   date-published: "2026-12-09"
-  url: "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/blob/v1.1.0/paper.pdf"
+  url: "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/blob/v1.2.0/paper.pdf"
 keywords:
   - metric dimension
   - Cartesian product
