@@ -4,9 +4,9 @@ Qian Peng and Peiwei Wu · December 9, 2026
 Correspondence to Qian Peng at qianpeng@student.unimelb.edu.au.  
 [Qian Peng's ORCID](https://orcid.org/0009-0009-2486-2485) · [Peiwei Wu's ORCID](https://orcid.org/0009-0008-3096-1669)
 
-Qian Peng and Peiwei Wu, *The metric dimension of Hamming graphs with growing alphabets*, v1.2.0 (2026). [Zenodo concept DOI 10.5281/zenodo.24979216 (all versions)](https://doi.org/10.5281/zenodo.24979216).
+Qian Peng and Peiwei Wu, *The metric dimension of Hamming graphs with growing alphabets*, v2.0.0 (2026). [Zenodo concept DOI 10.5281/zenodo.24979216 (all versions)](https://doi.org/10.5281/zenodo.24979216).
 
-[Read the manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Verification results](verify/verification_summary.json) · [v1.2.0 source tree](https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v1.2.0) · [Versioned PDF](https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/blob/v1.2.0/paper.pdf)
+[Read the manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Lean 4 formalization](lean/README.md) · [Verification results](verify/verification_summary.json) · [v2.0.0 source tree](https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v2.0.0) · [Versioned PDF](https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/blob/v2.0.0/paper.pdf)
 
 The metric dimension of a Cartesian product of cliques is the fewest landmarks whose distances distinguish all vertices. For four positive orders $s\le u\le v\le A$, the paper determines an explicit nonconvex leading function $\Phi_4$ and proves
 $$
@@ -42,6 +42,22 @@ The finite checks cover the following portions of the proofs.
 | [finite_cases.py](verify/finite_cases.py) | All explicit boards in the finite-values table, Abdollahi's ten landmarks, and exhaustive exclusions one row below each of the eight exact values. |
 
 [boards.py](verify/boards.py) contains the common partition, response, and mask operations. The manuscript proves the replication, alphabet changes, reduction to the rounding boxes, puncturing and the large-dimension trail bound. In particular the finite trail examples check instances of a general analytic argument.
+
+## Lean 4 formalization
+
+The [`lean/`](lean/) directory contains a complete, self-contained **Lean 4.35.0** formalization (pinned Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`, 54 files, 25,294 lines) of Theorems 1–3, Corollaries 1.1 and 6.1, the `(b,b,b,A)` strict-excess threshold, Proposition 6.2 (dominant-factor threshold and sharpness), and the non-monotonicity witness $D_4(2,2,2,3)=3<4=D_4(2,2,2,2)$.
+
+- Top-level specifications in [`lean/Hamming/SpecGate.lean`](lean/Hamming/SpecGate.lean) are stated directly on Mathlib's `SimpleGraph` and `SimpleGraph.dist`, with proved equivalences to Hamming distance (`hammingGraph_dist_eq`) and the four-factor box product `K_s □ K_u □ K_v □ K_A` (`D4_eq_metricDim_boxProd`), and definitional `rfl` checks in [`lean/Hamming/Audit.lean`](lean/Hamming/Audit.lean).
+- **Zero** `sorry`, `admit`, custom `axiom`, or `native_decide`; `#print axioms` reports strictly `[propext, Classical.choice, Quot.sound]`.
+- Double-kernel replay verified via `leanexport` (`22,720` declarations, `180,051,012` bytes), `leanchecker --from-export`, `leanchecker-paranoid --from-export`, `lake env leanchecker --fresh` (`Hamming.MainTheorem` and `Hamming.Audit`), and the independent Rust typechecker `nanoda_bin` (`24,041` declarations checked with no errors).
+
+```sh
+cd lean
+lake --wfail build Hamming Hamming.MainTheorem Hamming.Audit
+python3 -B check_lean.py --fresh
+```
+
+See [`lean/README.md`](lean/README.md) for the full module breakdown and checksums.
 
 ## Build the paper
 

@@ -4,7 +4,7 @@
   "publication_type": "preprint",
   "publication_date": "2026-12-09",
   "publisher": "Zenodo",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "language": "eng",
   "creators": [
     {
@@ -30,7 +30,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v1.2.0/verify",
+      "identifier": "https://github.com/zxcipo753/metric-dimension-hamming-growing-alphabets/tree/v2.0.0",
       "relation": "isSupplementedBy",
       "scheme": "url",
       "resource_type": "software"
